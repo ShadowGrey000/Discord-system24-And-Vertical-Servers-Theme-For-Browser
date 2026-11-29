@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discord // system24 — Preview &amp; Before / After</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111111;
+      --panel: #161616;
+      --panel-hover: #1d1d1d;
+      --border: #444444;
+      --border-strong: #555555;
+      --text: #dddddd;
+      --muted: #999999;
+      --dim: #777777;
+      --accent: #b58bce;
+      --accent-soft: rgba(181, 139, 206, 0.16);
+      --font: "DM Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.6 var(--font);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    .brand {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .topbar-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .panel {
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 20px;
+    }
+
+    .panel:hover {
+      border-color: var(--border-strong);
+    }
+
+    .panel-label {
+      position: absolute;
+      top: -10px;
+      left: 14px;
+      padding: 0 8px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .panel-desc {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      font: inherit;
+      font-size: 12px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      outline: 1px solid var(--accent);
+    }
+
+    button[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .readout {
+      min-width: 44px;
+      text-align: right;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    /* Interactive Before / After Swiper */
+    .swiper {
+      --pos: 50%;
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b0b0b;
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+
+    .swiper img {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .swiper-overlay {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+      will-change: clip-path;
+    }
+
+    .swiper-overlay img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .swiper-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pos);
+      width: 2px;
+      margin-left: -1px;
+      background: var(--accent);
+      pointer-events: none;
+      box-shadow: 0 0 12px rgba(181, 139, 206, 0.45);
+    }
+
+    .swiper-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      padding: 4px 9px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(17, 17, 17, 0.86);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .badge-left {
+      left: 12px;
+    }
+
+    .badge-right {
+      right: 12px;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .range-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: ew-resize;
+    }
+
+    .media-frame {
+      border: 1px solid var(--border);
+      background: #0b0b0b;
+      overflow: hidden;
+    }
+
+    .media-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .footer {
+      color: var(--dim);
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 18px 12px 40px;
+      }
+
+      .panel {
+        padding: 16px 12px;
+      }
+
+      .badge {
+        font-size: 10px;
+        padding: 3px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <h1 class="brand">Discord <span>// system24</span></h1>
+      <nav class="topbar-links" aria-label="Page sections">
+        <a href="#compare">Swiper</a>
+        <a href="#animated">Animated</a>
+        <a href="#overall">Overall Preview</a>
+        <a href="https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser">GitHub Repository</a>
+      </nav>
+    </header>
+
+    <section id="compare" class="panel" aria-labelledby="compare-heading">
+      <span class="panel-label">compare</span>
+      <div class="panel-header">
+        <div>
+          <h2 id="compare-heading" class="panel-title">Before &amp; After Swiper</h2>
+          <p class="panel-desc">Drag across the image or use the slider / arrow keys to swipe between native Discord and system24.</p>
+        </div>
+        <div class="controls" role="group" aria-label="Comparison presets">
+          <button type="button" data-pos="100">Before</button>
+          <button type="button" data-pos="50" aria-pressed="true">50 / 50</button>
+          <button type="button" data-pos="0">After</button>
+          <button type="button" id="swapBtn">Swap sides</button>
+        </div>
+      </div>
+
+      <div id="swiper" class="swiper">
+        <img id="rightImg" src="After.png" alt="Discord Friends view with the system24 theme applied">
+        <div class="swiper-overlay">
+          <img id="leftImg" src="Before.png" alt="Native Discord Friends view before applying system24">
+        </div>
+        <span id="leftBadge" class="badge badge-left">Before</span>
+        <span id="rightBadge" class="badge badge-right">After · system24</span>
+        <div class="swiper-divider" aria-hidden="true">
+          <div class="swiper-handle">&harr;</div>
+        </div>
+      </div>
+
+      <div class="range-row">
+        <span id="leftRangeLabel">Before</span>
+        <input id="swiperRange" type="range" min="0" max="100" value="50" step="0.5" aria-label="Before and after split position">
+        <span id="rightRangeLabel">After</span>
+        <output id="posReadout" class="readout" for="swiperRange">50%</output>
+      </div>
+    </section>
+
+    <section id="animated" class="panel" aria-labelledby="animated-heading">
+      <span class="panel-label">before-after</span>
+      <div class="panel-header">
+        <div>
+          <h2 id="animated-heading" class="panel-title">Animated Before / After Preview</h2>
+          <p class="panel-desc">Looping WebP transition showing Discord web before and after enabling the extension.</p>
+        </div>
+      </div>
+      <div class="media-frame">
+        <img src="discord-before-after.webp" alt="Animated before and after comparison of Discord web with the system24 theme">
+      </div>
+    </section>
+
+    <section id="overall" class="panel" aria-labelledby="overall-heading">
+      <span class="panel-label">overall preview</span>
+      <div class="panel-header">
+        <div>
+          <h2 id="overall-heading" class="panel-title">Overall Theme Preview</h2>
+          <p class="panel-desc">Full Friends view with horizontal top server bar, labeled square panels, monospace typography, and purple accents.</p>
+        </div>
+      </div>
+      <div class="media-frame">
+        <img src="theme-preview.png" alt="Overall preview of Discord Friends view with the system24 theme and personal details redacted">
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Discord system24 + Vertical Servers (Theme For Browser)</span>
+      <span>Offline preview page &middot; zero external requests</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const swiper = document.getElementById('swiper');
+      const range = document.getElementById('swiperRange');
+      const readout = document.getElementById('posReadout');
+      const presetButtons = Array.from(document.querySelectorAll('button[data-pos]'));
+      const swapBtn = document.getElementById('swapBtn');
+      const leftImg = document.getElementById('leftImg');
+      const rightImg = document.getElementById('rightImg');
+      const leftBadge = document.getElementById('leftBadge');
+      const rightBadge = document.getElementById('rightBadge');
+      const leftRangeLabel = document.getElementById('leftRangeLabel');
+      const rightRangeLabel = document.getElementById('rightRangeLabel');
+
+      let swapped = false;
+      let dragging = false;
+
+      const clamp = value => Math.max(0, Math.min(100, value));
+
+      function setPosition(percent) {
+        const value = clamp(Number(percent));
+        swiper.style.setProperty('--pos', value + '%');
+        range.value = String(value);
+        readout.textContent = Math.round(value) + '%';
+        leftBadge.style.opacity = value < 6 ? '0' : '1';
+        rightBadge.style.opacity = value > 94 ? '0' : '1';
+        for (const btn of presetButtons) {
+          const target = Number(btn.dataset.pos);
+          btn.setAttribute('aria-pressed', String(Math.abs(value - target) < 0.5));
+        }
+      }
+
+      function updateFromClientX(clientX) {
+        const rect = swiper.getBoundingClientRect();
+        if (!rect.width) return;
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        setPosition(pct);
+      }
+
+      swiper.addEventListener('pointerdown', event => {
+        dragging = true;
+        swiper.setPointerCapture(event.pointerId);
+        updateFromClientX(event.clientX);
+      });
+
+      swiper.addEventListener('pointermove', event => {
+        if (!dragging) return;
+        updateFromClientX(event.clientX);
+      });
+
+      const stopDrag = event => {
+        if (!dragging) return;
+        dragging = false;
+        if (swiper.hasPointerCapture(event.pointerId)) {
+          swiper.releasePointerCapture(event.pointerId);
+        }
+      };
+
+      swiper.addEventListener('pointerup', stopDrag);
+      swiper.addEventListener('pointercancel', stopDrag);
+
+      range.addEventListener('input', event => setPosition(event.target.value));
+
+      for (const btn of presetButtons) {
+        btn.addEventListener('click', () => setPosition(btn.dataset.pos));
+      }
+
+      swapBtn.addEventListener('click', () => {
+        swapped = !swapped;
+        if (swapped) {
+          leftImg.src = 'After.png';
+          leftImg.alt = 'Discord Friends view with the system24 theme applied';
+          rightImg.src = 'Before.png';
+          rightImg.alt = 'Native Discord Friends view before applying system24';
+          leftBadge.textContent = 'After · system24';
+          rightBadge.textContent = 'Before';
+          leftBadge.className = 'badge badge-left';
+          rightBadge.className = 'badge badge-right';
+          leftBadge.style.borderColor = 'var(--accent)';
+          leftBadge.style.color = 'var(--accent)';
+          rightBadge.style.borderColor = 'var(--border-strong)';
+          rightBadge.style.color = 'var(--text)';
+          leftRangeLabel.textContent = 'After';
+          rightRangeLabel.textContent = 'Before';
+          presetButtons[0].textContent = 'After';
+          presetButtons[2].textContent = 'Before';
+        } else {
+          leftImg.src = 'Before.png';
+          leftImg.alt = 'Native Discord Friends view before applying system24';
+          rightImg.src = 'After.png';
+          rightImg.alt = 'Discord Friends view with the system24 theme applied';
+          leftBadge.textContent = 'Before';
+          rightBadge.textContent = 'After · system24';
+          leftBadge.style.borderColor = '';
+          leftBadge.style.color = '';
+          rightBadge.style.borderColor = '';
+          rightBadge.style.color = '';
+          leftRangeLabel.textContent = 'Before';
+          rightRangeLabel.textContent = 'After';
+          presetButtons[0].textContent = 'Before';
+          presetButtons[2].textContent = 'After';
+        }
+        setPosition(50);
+      });
+
+      setPosition(50);
+    })();
+  </script>
+</body>
+</html>

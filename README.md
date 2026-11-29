@@ -2,7 +2,21 @@
 
 A standalone Chrome / Edge extension for Discord web, adapted from refact0r's original MIT-licensed system24 theme. Matches the supplied reference's neutral dark surfaces, purple accents, monospace text, square avatars and controls, and labeled panel borders. The horizontal server bar uses Discord's current native web grid.
 
-![Discord Friends view with the system24 theme and personal details redacted](docs/theme-preview.png)
+![Before and after comparison of Discord web with the system24 theme](docs/discord-before-after.webp)
+
+## Preview
+
+### Before & After comparison
+
+> **Interactive swiper:** GitHub Markdown does not support interactive JavaScript or CSS drag sliders directly inside a README. Use the **[interactive Before / After swiper](https://shadowgrey000.github.io/Discord-system24-And-Vertical-Servers-Theme-For-Browser/#compare)** (served via GitHub Pages from `docs/`) or open [`docs/index.html`](docs/index.html) locally to drag between `Before.png` and `After.png`.
+
+| Before (Native Discord) | After (`system24`) |
+| :---: | :---: |
+| ![Native Discord Friends view before applying system24](docs/Before.png) | ![Discord Friends view after applying system24](docs/After.png) |
+
+### Overall preview
+
+![Overall Discord Friends view with the system24 theme and personal details redacted](docs/theme-preview.png)
 
 ## Install
 
@@ -18,6 +32,7 @@ Click the extension icon to change the accent (purple, green, cyan, red), switch
 ## Repository layout
 
 - [`extension/`](extension/) contains the browser extension, including the theme, navigation, and settings popup.
+- [`docs/`](docs/) contains the preview assets (`discord-before-after.webp`, `Before.png`, `After.png`, `theme-preview.png`) and the interactive Before / After comparison page ([`docs/index.html`](docs/index.html)).
 - [`scripts/`](scripts/) contains the local verification script.
 - [`THIRD_PARTY.md`](THIRD_PARTY.md) and [`licenses/`](licenses/) contain source credits and licenses.
 
