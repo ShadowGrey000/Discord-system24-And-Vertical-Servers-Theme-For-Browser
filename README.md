@@ -2,9 +2,13 @@
 
 A standalone Chrome / Edge extension for Discord web, adapted from refact0r's original MIT-licensed system24 theme. Matches the supplied reference's neutral dark surfaces, purple accents, monospace text, square avatars and controls, and labeled panel borders. The horizontal server bar uses Discord's current native web grid.
 
-![Before and after comparison of Discord web with the system24 theme](docs/discord-before-after.webp)
+![Overall Discord Friends view with the system24 theme and personal details redacted](docs/theme-preview.png)
 
 ## Preview
+
+### Before & After (animated)
+
+![Before and after comparison of Discord web with the system24 theme](docs/discord-before-after.webp)
 
 ### Before & After comparison
 
@@ -13,10 +17,6 @@ A standalone Chrome / Edge extension for Discord web, adapted from refact0r's or
 | Before (Native Discord) | After (`system24`) |
 | :---: | :---: |
 | ![Native Discord Friends view before applying system24](docs/Before.png) | ![Discord Friends view after applying system24](docs/After.png) |
-
-### Overall preview
-
-![Overall Discord Friends view with the system24 theme and personal details redacted](docs/theme-preview.png)
 
 ## Install
 
