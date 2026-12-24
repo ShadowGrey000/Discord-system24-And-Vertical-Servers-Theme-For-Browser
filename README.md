@@ -9,11 +9,15 @@ A dark, monospace, square-cornered look for Discord with labeled panels and the 
 
 Both are based on refact0r's [system24](https://github.com/refact0r/system24).
 
-![Desktop theme cycling through the cyan, red, green, purple, and amber accents](docs/preview/accents.webp)
+![Demo of the desktop app theme: mouse tail, click ripple, switching servers, sending a message, and changing colors, lights, and layout from the settings page](docs/preview/demo.webp)
+
+The desktop app theme with the optional [ShadowHubCursor plugin](#settings-page-mouse-tail-and-click-ripple-optional-plugin). [Watch it as a video](https://shadowgrey000.github.io/Discord-system24-And-Vertical-Servers-Theme-For-Browser/#demo).
 
 **[Open the interactive preview](https://shadowgrey000.github.io/Discord-system24-And-Vertical-Servers-Theme-For-Browser/)** to switch between versions and accents.
 
 ## Preview
+
+![Desktop theme cycling through the cyan, red, green, purple, and amber accents](docs/preview/accents.webp)
 
 | Desktop app theme | Browser extension, HUD style |
 | :---: | :---: |
@@ -23,7 +27,7 @@ Both are based on refact0r's [system24](https://github.com/refact0r/system24).
 | **Browser extension, Classic style** | **Extension popup** |
 | ![Extension Classic style: neutral dark panels with purple accents](docs/preview/extension-classic.webp) | <img src="docs/preview/popup.webp" alt="Extension popup with style, accent, light, and layout settings" width="260"> |
 
-These previews show a sample page with invented users, styled by Discord's public web CSS and the files in this repository.
+The demo and these previews show a sample page with invented people, servers, and messages, styled by Discord's public web CSS and the files in this repository. In the demo, the plugin's settings are real but their window is redrawn, so it looks a little different in Vencord.
 
 <details>
 <summary>Before and after on a real Friends page (Classic style, personal details removed)</summary>
@@ -135,7 +139,7 @@ In Vencord, Equicord, and Vesktop the plugin also adds a settings page, so you c
 
 Version 1.3.0 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents and custom colors, every light setting, top and left server lists, scrolling 60 servers, and notice banners. They have not been fully checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
 
-The plugin's tail, ripple and settings were checked on the same page, and it builds with Vencord `39263b0`. The tail, ripple and press effect have also been confirmed in the Discord app with Vencord. The settings page has not been checked there yet, and the BetterDiscord file has not been run in BetterDiscord.
+The plugin's tail, ripple and settings were checked on the same page, and it builds with Vencord `39263b0`. The tail, ripple, press effect and settings page have also been confirmed working in the Discord app with Vencord. The BetterDiscord file has not been run in BetterDiscord.
 
 Run the repository checks with `node scripts/verify.mjs`.
 
