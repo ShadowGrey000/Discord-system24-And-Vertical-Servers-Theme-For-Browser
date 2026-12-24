@@ -274,7 +274,8 @@
       overflow: hidden;
     }
 
-    .media-frame img {
+    .media-frame img,
+    .media-frame video {
       display: block;
       width: 100%;
       height: auto;
@@ -368,12 +369,27 @@
     <header class="topbar">
       <h1 class="brand">Discord <span>// system24</span></h1>
       <nav class="topbar-links" aria-label="Page sections">
+        <a href="#demo">Demo</a>
         <a href="#preview">Preview</a>
         <a href="#install">Install</a>
         <a href="#compare">Before &amp; After</a>
         <a href="https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser">GitHub</a>
       </nav>
     </header>
+
+    <section id="demo" class="panel" aria-labelledby="demo-heading">
+      <span class="panel-label">demo</span>
+      <div class="panel-header">
+        <div>
+          <h2 id="demo-heading" class="panel-title">See it move</h2>
+          <p class="panel-desc">The desktop app theme with the optional Vencord plugin: mouse tail, click ripple, moving lights, and the settings page.</p>
+        </div>
+      </div>
+      <div class="media-frame">
+        <video id="demoVideo" src="preview/demo.mp4" poster="preview/demo-poster.webp" width="1600" height="950" muted loop playsinline controls preload="metadata" aria-label="Demo of the desktop app theme. Captions in the video describe each feature."></video>
+      </div>
+      <p class="panel-desc">Sample page with invented people, servers, and messages. The settings window is redrawn, so it looks a little different in Vencord.</p>
+    </section>
 
     <section id="preview" class="panel" aria-labelledby="preview-heading">
       <span class="panel-label">preview</span>
@@ -476,6 +492,8 @@
   </main>
 
   <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('demoVideo').play().catch(() => {});
+
     (() => {
       const img = document.getElementById('previewImg');
       const desc = document.getElementById('previewDesc');
