@@ -1,6 +1,6 @@
 :root { color-scheme: dark; font: 13px Consolas, "Courier New", monospace; background: #111; color: #ddd; }
 * { box-sizing: border-box; }
-body { width: 330px; margin: 0; padding: 20px; }
+body { font: inherit; width: 330px; margin: 0; padding: 20px; }
 header { color: #b58bce; font-size: 17px; margin-bottom: 20px; }
 header span { color: #aaa; } small { display: block; font-size: 10px; color: #777; margin-top: 8px; }
 label.switch, label.select { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0; }

@@ -10,7 +10,7 @@ assert.deepEqual(manifest.permissions, ['storage']);
 assert.deepEqual(manifest.content_scripts[0].matches, ['https://discord.com/*']);
 assert(!manifest.background && !manifest.host_permissions);
 for (const name of [...manifest.content_scripts[0].js, ...manifest.content_scripts[0].css, manifest.action.default_popup, 'popup.js', 'popup.css']) assert(fs.existsSync(path.join(dir,name)), name);
-for (const name of ['settings.js','theme.js','nav.js','popup.js']) {
+for (const name of ['settings.js','theme.js','nav.js','hud.js','popup.js']) {
   new vm.Script(read(name));
   assert(!/\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(/.test(read(name)), 'No extension network requests');
 }
@@ -37,6 +37,15 @@ assert.equal(normalized.spacing,12);
 assert.equal(normalized.borderWidth,1);
 assert.equal(normalized.accent,'purple');
 assert.equal(context.D24.normalize(null).enabled,true);
+// Existing installs have no style saved and must keep the classic look.
+assert.equal(context.D24.normalize({accent:'green'}).style,'classic');
+for (const style of ['invalid','toString',null]) assert.equal(context.D24.normalize({style}).style,'classic');
+const hud = context.D24.withStyle(context.D24.normalize({}),'hud');
+assert.deepEqual([hud.style,hud.accent,hud.borderWidth],['hud','cyan',1]);
+const back = context.D24.withStyle(hud,'classic');
+assert.deepEqual([back.style,back.accent,back.borderWidth],['classic','purple',2]);
+const custom = context.D24.withStyle(context.D24.normalize({accent:'red',borderWidth:3}),'hud');
+assert.deepEqual([custom.accent,custom.borderWidth],['red',3],'Switching style must keep custom choices');
 vm.runInContext(read('theme.js'),context);
 assert(attrs.has('data-d24') && attrs.has('data-d24-horizontal'));
 onChanged({discordSystem24:{newValue:{enabled:false,accent:'cyan',fontSize:16}}},'local');
@@ -48,6 +57,10 @@ await new Promise(resolve => setImmediate(resolve));
 assert(!attrs.has('data-d24'), 'Delayed initial read must not overwrite a newer preference');
 onChanged({discordSystem24:{newValue:{enabled:true,horizontal:false,labels:false}}},'local');
 assert(attrs.has('data-d24') && !attrs.has('data-d24-horizontal') && !attrs.has('data-d24-labels'));
+assert.equal(attrs.get('data-d24-style'),'classic');
+onChanged({discordSystem24:{newValue:{style:'hud',motion:false}}},'local');
+assert.equal(attrs.get('data-d24-style'),'hud');
+assert(!attrs.has('data-d24-motion') && attrs.has('data-d24-cursor'));
 onChanged({discordSystem24:{newValue:{enabled:false}}},'sync');
 assert(attrs.has('data-d24'), 'Other storage areas must be ignored');
 for (const pathname of ['/login','/register','/','/developers/applications']) {
@@ -61,8 +74,13 @@ for (const name of manifest.content_scripts[0].css) {
   assert(!/@import\b|url\(\s*['"]?https?:/i.test(css), name+' must not load remote resources');
   assert(!/@property\s+--(?!d24-)/.test(css), 'Registered properties must be namespaced');
 }
+// The only files Discord's page may load are the bundled HUD wallpapers.
+assert.deepEqual(manifest.web_accessible_resources,[{resources:['hud/*.webp'],matches:['https://discord.com/*']}]);
+const wallpapers = [...read('hud.css').matchAll(/__MSG_@@extension_id__\/([\w/.]+)/g)].map(match => match[1]);
+assert.equal(wallpapers.length,5);
+for (const name of wallpapers) assert(fs.existsSync(path.join(dir,name)), name);
 const popup = read('popup.html');
-for (const id of ['enabled','horizontal','labels','glow','accent',...Object.keys(context.D24.controls)]) assert(popup.includes(`id="${id}"`), id);
+for (const id of ['enabled','horizontal','labels','glow','style','motion','cursor','accent',...Object.keys(context.D24.controls)]) assert(popup.includes(`id="${id}"`), id);
 // Navigation regression: Home is outside the native scroll tree, survives rail
 // replacement, and leaves native scrolling alone when the theme is disabled.
 class Element {
@@ -71,14 +89,14 @@ class Element {
   append(child) { child.parent = this; this.children.push(child); }
   prepend(child) { child.parent = this; this.children.unshift(child); }
   remove() { this.parent.children = this.parent.children.filter(child => child !== this); }
-  querySelector(selector) { return selector === '[data-d24-home]' ? this.children.find(child => child.attrs.has('data-d24-home')) : selector === '.scroller_ef3116' ? this.scroller : null; }
+  querySelector(selector) { return selector === '[data-d24-home]' ? this.children.find(child => child.attrs.has('data-d24-home')) : selector === '.scroller_5dqHTG' ? this.scroller : null; }
   addEventListener(name,fn) { this.listeners[name] = fn; }
 }
 let nav = new Element('nav'); nav.scroller = { scrollHeight:2000,clientHeight:800,scrollTop:0 };
 let friendsLink = null;
 const rootAttrs = new Set(['data-d24','data-d24-horizontal']), callbacks = [], frames = [];
 const navContext = vm.createContext({
-  document: { documentElement:{hasAttribute:key=>rootAttrs.has(key)}, querySelector:selector=>selector === '.guilds__5e434' ? nav : friendsLink,
+  document: { documentElement:{hasAttribute:key=>rootAttrs.has(key)}, querySelector:selector=>selector === '.guilds_pog62O' ? nav : friendsLink,
     createElement:tag=>new Element(tag),createElementNS:(_,tag)=>new Element(tag) },
   MutationObserver:class { constructor(callback) { callbacks.push(callback); } observe() {} },
   requestAnimationFrame:fn=>frames.push(fn)
@@ -109,4 +127,17 @@ rootAttrs.add('data-d24'); nav=new Element('nav'); nav.scroller={scrollHeight:50
 assert(getHome(),'A replaced Discord rail must receive Home');
 wheel({}); assert.equal(prevented,3,'Do not consume scrolling when all servers fit');
 rootAttrs.delete('data-d24-horizontal'); refreshNav(); assert(!getHome(),'Vertical mode must use native Home');
-console.log('PASS: resources, permissions, scripts, preferences, live updates, disable, startup race, route exclusions, offline assets, pinned Home lifecycle, and mouse/trackpad scrolling.');
+// Desktop theme: metadata BetterDiscord and Vencord read, the one allowed remote
+// import, and the same Discord classes for the top bar as the extension.
+const theme = fs.readFileSync(path.join(dir,'..','theme','system24-shadow-hub.theme.css'),'utf8');
+for (const key of ['name','description','author','version','source']) assert(new RegExp(`^ \\* @${key} \\S`,'m').test(theme.split('*/')[0]), 'theme @'+key);
+assert.equal(/@version (\S+)/.exec(theme)[1],manifest.version,'Theme and extension versions must match');
+assert(popup.includes('v'+manifest.version),'Popup version must match the manifest');
+assert.deepEqual([...theme.matchAll(/https?:\/\/[^\s'")]+\.css/g)].map(match=>match[0]).filter(url=>!url.startsWith('https://github.com/')),['https://refact0r.github.io/system24/build/system24.css']);
+const plain = theme.replace(/\/\*[\s\S]*?\*\//g,'').replace(/url\("[^"]*"\)/g,'');
+assert.equal(plain.split('{').length,plain.split('}').length,'Theme braces must balance');
+const classes = css => new Set(css.match(/\.[a-z][A-Za-z]*_[\w-]{6}(?![\w-])/g));
+const barCss = theme.slice(theme.indexOf('@property --horizontal-servers'),theme.indexOf('window buttons sit on the channel header'));
+const known = classes(read('horizontal.css'));
+for (const name of classes(barCss)) assert(known.has(name), name+' is not in extension/horizontal.css');
+console.log('PASS: resources, permissions, scripts, preferences, live updates, disable, startup race, route exclusions, offline assets, pinned Home lifecycle, mouse/trackpad scrolling, and the desktop theme file.');

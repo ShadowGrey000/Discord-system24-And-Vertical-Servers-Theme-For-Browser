@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Discord // system24 — Preview &amp; Before / After</title>
+  <title>Discord // system24</title>
+  <meta name="description" content="A dark, monospace Discord theme with a top server bar. Browser extension and desktop app theme.">
   <style>
     :root {
       color-scheme: dark;
@@ -15,8 +16,8 @@
       --text: #dddddd;
       --muted: #999999;
       --dim: #777777;
-      --accent: #b58bce;
-      --accent-soft: rgba(181, 139, 206, 0.16);
+      --accent: #79c7d6;
+      --accent-soft: color-mix(in srgb, var(--accent), transparent 84%);
       --font: "DM Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
     }
 
@@ -124,7 +125,11 @@
       font-size: 12px;
     }
 
-    .controls {
+    .controls[hidden] {
+      display: none;
+    }
+
+    .controls:not([hidden]) {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -204,7 +209,7 @@
       margin-left: -1px;
       background: var(--accent);
       pointer-events: none;
-      box-shadow: 0 0 12px rgba(181, 139, 206, 0.45);
+      box-shadow: 0 0 12px color-mix(in srgb, var(--accent), transparent 55%);
     }
 
     .swiper-handle {
@@ -286,6 +291,62 @@
       padding-top: 16px;
     }
 
+    .preview-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-bottom: 14px;
+    }
+
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swatch::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: var(--swatch);
+    }
+
+    .install {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 28px;
+    }
+
+    .install ol {
+      margin: 12px 0;
+      padding-left: 22px;
+    }
+
+    .install li {
+      margin: 7px 0;
+    }
+
+    .install p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .download {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+    }
+
+    code {
+      color: var(--text);
+      background: var(--bg);
+      padding: 1px 5px;
+      overflow-wrap: anywhere;
+    }
+
     @media (max-width: 640px) {
       .page {
         padding: 18px 12px 40px;
@@ -307,45 +368,75 @@
     <header class="topbar">
       <h1 class="brand">Discord <span>// system24</span></h1>
       <nav class="topbar-links" aria-label="Page sections">
-        <a href="#overall">Overall Preview</a>
-        <a href="#animated">Animated</a>
-        <a href="#compare">Before &amp; After Swiper</a>
-        <a href="https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser">GitHub Repository</a>
+        <a href="#preview">Preview</a>
+        <a href="#install">Install</a>
+        <a href="#compare">Before &amp; After</a>
+        <a href="https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser">GitHub</a>
       </nav>
     </header>
 
-    <section id="overall" class="panel" aria-labelledby="overall-heading">
-      <span class="panel-label">overall preview</span>
+    <section id="preview" class="panel" aria-labelledby="preview-heading">
+      <span class="panel-label">preview</span>
       <div class="panel-header">
         <div>
-          <h2 id="overall-heading" class="panel-title">Overall Theme Preview</h2>
-          <p class="panel-desc">Full Friends view with horizontal top server bar, labeled square panels, monospace typography, and purple accents.</p>
+          <h2 id="preview-heading" class="panel-title">One look, two versions</h2>
+          <p class="panel-desc" id="previewDesc">Theme file for the Discord desktop app with Vencord, Equicord, Vesktop, or BetterDiscord.</p>
+        </div>
+      </div>
+      <div class="preview-controls">
+        <div class="controls" role="group" aria-label="Version">
+          <button type="button" data-version="app" aria-pressed="true">Desktop app</button>
+          <button type="button" data-version="extension" aria-pressed="false">Extension · HUD</button>
+          <button type="button" data-version="classic" aria-pressed="false">Extension · Classic</button>
+        </div>
+        <div class="controls" id="accents" role="group" aria-label="Accent">
+          <button type="button" class="swatch" data-accent="cyan" style="--swatch: #79c7d6" aria-pressed="true">Cyan</button>
+          <button type="button" class="swatch" data-accent="red" style="--swatch: #ff4545" aria-pressed="false">Red</button>
+          <button type="button" class="swatch" data-accent="green" style="--swatch: #50c878" aria-pressed="false">Green</button>
+          <button type="button" class="swatch" data-accent="purple" style="--swatch: #b388ff" aria-pressed="false">Purple</button>
+          <button type="button" class="swatch" data-accent="amber" style="--swatch: #ffab40" aria-pressed="false">Amber</button>
         </div>
       </div>
       <div class="media-frame">
-        <img src="theme-preview.png" alt="Overall preview of Discord Friends view with the system24 theme and personal details redacted">
+        <img id="previewImg" src="preview/app-cyan.webp" width="1600" height="900" alt="Desktop app theme with the cyan accent">
       </div>
+      <p class="panel-desc">Sample page with invented users, styled by Discord's public CSS and the theme files.</p>
     </section>
 
-    <section id="animated" class="panel" aria-labelledby="animated-heading">
-      <span class="panel-label">before-after</span>
-      <div class="panel-header">
-        <div>
-          <h2 id="animated-heading" class="panel-title">Animated Before / After Preview</h2>
-          <p class="panel-desc">Looping WebP transition showing Discord web before and after enabling the extension.</p>
-        </div>
-      </div>
-      <div class="media-frame">
-        <img src="discord-before-after.webp" alt="Animated before and after comparison of Discord web with the system24 theme">
-      </div>
-    </section>
+    <div id="install" class="install">
+      <section class="panel" aria-labelledby="install-ext">
+        <span class="panel-label">browser</span>
+        <h2 id="install-ext" class="panel-title">Browser extension</h2>
+        <p>For discord.com in Chrome, Edge, Brave, and other Chromium browsers.</p>
+        <ol>
+          <li>Download the extension ZIP and extract it.</li>
+          <li>Open <code>chrome://extensions</code> or <code>edge://extensions</code>.</li>
+          <li>Turn on <b>Developer mode</b>, click <b>Load unpacked</b>, and select the extracted <code>extension</code> folder.</li>
+          <li>Refresh your Discord tab.</li>
+        </ol>
+        <a class="download" href="https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest">Get the extension</a>
+      </section>
+      <section class="panel" aria-labelledby="install-app">
+        <span class="panel-label">desktop app</span>
+        <h2 id="install-app" class="panel-title">Desktop app theme</h2>
+        <p>Needs Vencord, Equicord, Vesktop, or BetterDiscord. These are unofficial client mods, so use them at your own risk.</p>
+        <ol>
+          <li>Download the theme file.</li>
+          <li>In Discord, open <b>Settings → Themes</b> and open the themes folder.</li>
+          <li>Move the file into that folder.</li>
+          <li>Turn on <b>system24 // shadow hub</b>, and turn off other themes.</li>
+        </ol>
+        <a class="download" href="https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest/download/system24-shadow-hub.theme.css">Get the theme file</a>
+        <p>Accent, animations, and layout options are at the top of the file.</p>
+      </section>
+    </div>
 
     <section id="compare" class="panel" aria-labelledby="compare-heading">
       <span class="panel-label">compare</span>
       <div class="panel-header">
         <div>
           <h2 id="compare-heading" class="panel-title">Before &amp; After Swiper</h2>
-          <p class="panel-desc">Drag across the image or use the slider / arrow keys to swipe between native Discord and system24.</p>
+          <p class="panel-desc">A real Friends page with personal details removed. Drag the image or use the slider to compare native Discord with the Classic style.</p>
         </div>
         <div class="controls" role="group" aria-label="Comparison presets">
           <button type="button" data-pos="100">Before</button>
@@ -376,12 +467,37 @@
     </section>
 
     <footer class="footer">
-      <span>Discord system24 + Vertical Servers (Theme For Browser)</span>
-      <span>Offline preview page &middot; zero external requests</span>
+      <span>Based on system24 by refact0r. Not affiliated with Discord.</span>
+      <span>This page makes no external requests</span>
     </footer>
   </main>
 
   <script>
+    (() => {
+      const img = document.getElementById('previewImg');
+      const desc = document.getElementById('previewDesc');
+      const accents = document.getElementById('accents');
+      const versions = {
+        app: ['Desktop app theme', 'Theme file for the Discord desktop app with Vencord, Equicord, Vesktop, or BetterDiscord.'],
+        extension: ['Extension HUD style', 'Browser extension with the HUD style: grid wallpaper, moving light beams, and an accent cursor.'],
+        classic: ['Extension Classic style', 'Browser extension with the Classic style, shown with its default purple accent.']
+      };
+      let version = 'app', accent = 'cyan';
+      function show() {
+        const classic = version === 'classic';
+        img.src = classic ? 'preview/extension-classic.webp' : `preview/${version}-${accent}.webp`;
+        img.alt = versions[version][0] + (classic ? '' : ` with the ${accent} accent`);
+        desc.textContent = versions[version][1];
+        accents.hidden = classic;
+        const swatch = accents.querySelector(`[data-accent="${accent}"]`);
+        document.documentElement.style.setProperty('--accent', classic ? '#b58bce' : swatch.style.getPropertyValue('--swatch'));
+        for (const button of document.querySelectorAll('[data-version]')) button.setAttribute('aria-pressed', String(button.dataset.version === version));
+        for (const button of document.querySelectorAll('[data-accent]')) button.setAttribute('aria-pressed', String(button.dataset.accent === accent));
+      }
+      for (const button of document.querySelectorAll('[data-version]')) button.addEventListener('click', () => { version = button.dataset.version; show(); });
+      for (const button of document.querySelectorAll('[data-accent]')) button.addEventListener('click', () => { accent = button.dataset.accent; show(); });
+    })();
+
     (() => {
       const swiper = document.getElementById('swiper');
       const range = document.getElementById('swiperRange');
