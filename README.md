@@ -18,8 +18,10 @@ Both are based on refact0r's [system24](https://github.com/refact0r/system24).
 | Desktop app theme | Browser extension, HUD style |
 | :---: | :---: |
 | ![Desktop theme: chat view with a top server bar and cyan corner brackets](docs/preview/app-cyan.webp) | ![Extension HUD style: chat view over the grid wallpaper](docs/preview/extension-cyan.webp) |
+| **Desktop app, custom colors** | **Browser extension, custom colors** |
+| ![Desktop theme with a pink accent and separate turquoise lights](docs/preview/app-custom.webp) | ![Extension HUD style with a pink accent and separate turquoise lights](docs/preview/extension-custom.webp) |
 | **Browser extension, Classic style** | **Extension popup** |
-| ![Extension Classic style: neutral dark panels with purple accents](docs/preview/extension-classic.webp) | <img src="docs/preview/popup.webp" alt="Extension popup with style, accent, and layout settings" width="260"> |
+| ![Extension Classic style: neutral dark panels with purple accents](docs/preview/extension-classic.webp) | <img src="docs/preview/popup.webp" alt="Extension popup with style, accent, light, and layout settings" width="260"> |
 
 These previews show a sample page with invented users, styled by Discord's public web CSS and the files in this repository.
 
@@ -38,7 +40,7 @@ These previews show a sample page with invented users, styled by Discord's publi
 
 ### Install
 
-1. Download `Discord-system24-extension-1.2.0.zip` from the [latest release](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest) and extract it.
+1. Download `Discord-system24-extension-1.3.0.zip` from the [latest release](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest) and extract it.
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted `extension` folder.
 4. Refresh your Discord tab.
@@ -50,9 +52,10 @@ These previews show a sample page with invented users, styled by Discord's publi
 Click the extension icon. Changes apply to open Discord tabs right away.
 
 - **Style:** *Classic* is the original neutral system24 look. *HUD* matches [shadowgrey000.vercel.app](https://shadowgrey000.vercel.app/), with see-through panels over a grid, moving light beams, and an accent cursor with a trail.
-- **Accent:** purple, green, cyan, red, or amber.
+- **Accent:** purple, green, cyan, red, amber, or any color you pick with the color box. Light colors are easiest to read.
 - **Layout:** server bar on top or on the left, panel labels, text size, panel spacing, and border thickness.
-- **Effects:** moving background, accent cursor, and text glow on hover.
+- **Background lights (HUD):** turn them on or off, pause them when Discord isn't focused, give them their own color, and set their brightness and speed.
+- **Effects:** accent cursor with a trail (HUD) and text glow on hover.
 
 Scroll over the top bar with a mouse wheel or trackpad to reach more servers. The Discord logo opens Friends.
 
@@ -81,7 +84,7 @@ https://raw.githubusercontent.com/ShadowGrey000/Discord-system24-And-Vertical-Se
 
 ### Options
 
-Open the theme file in a text editor. The options are at the top, each with a comment. Save the file to apply a change.
+With Vencord, Equicord, or Vesktop you can change these [from inside Discord](#settings-page-mouse-tail-and-click-ripple-optional-plugin) with the optional plugin. Otherwise, open the theme file in a text editor. The options are at the top, each with a comment. Save the file to apply a change.
 
 | Option | Values | What it does |
 | --- | --- | --- |
@@ -89,19 +92,31 @@ Open the theme file in a text editor. The options are at the top, each with a co
 | `--shadow-hub-accent` | `cyan`, `red`, `green`, `purple`, `amber` | Accent color |
 | `--shadow-hub-animations` | `on`, `off` | Moving light beams and blinking cursor block |
 | `--shadow-hub-pause-unfocused` | `on`, `off` | Pause the light beams while you use another window. Off by default |
+| `--shadow-hub-light-brightness` | `0%` to `100%` | How bright the light beams are |
+| `--shadow-hub-light-speed` | such as `0.5` or `2` | How fast the light beams move. `1` is normal |
+| `--shadow-hub-light-color` | any CSS color | Gives the light beams their own color. Follows the accent if it's not set |
 | `--shadow-hub-cursor` | `on`, `off` | Accent-colored mouse cursor, with a square around it while you press |
 | `--shadow-hub-panel-opacity` | `0%` to `100%` | How solid the panels are. `100%` hides the grid |
 | `--horizontal-servers` | `on`, `off` | Server list along the top or on the left |
 | `--server-icon-size` | such as `48px` | Size of the server icons in the top bar |
 | `--transparent-calls` | `on`, `off` | Removes the black background behind calls |
 
-### Mouse tail and click ripple (optional plugin)
+### Settings page, mouse tail and click ripple (optional plugin)
 
 The extension's HUD style has these built in. In the desktop app they need a plugin, because a theme is only CSS and can't follow the mouse. The plugin uses your theme's accent color and turns itself off if your system is set to reduce motion.
 
-**BetterDiscord:** download [`ShadowHubCursor.plugin.js`](plugins/ShadowHubCursor.plugin.js), move it into your plugins folder (**Settings → Plugins**, folder icon), and turn it on.
+In Vencord, Equicord, and Vesktop the plugin also adds a settings page, so you can change the theme without editing the file: any accent color, the background lights (on or off, pause when not focused, color, brightness, speed), the mouse effects, and the panels and layout. Changes apply right away. Open it from **Settings → Plugins → ShadowHubCursor**, or from the Vencord Toolbox if you use it. While the plugin is on, its settings replace the same options in the theme file.
 
-**Vencord, Equicord, or Vesktop:** custom plugins only work if you [build the client mod from source](https://docs.vencord.dev/installing/custom-plugins/). Copy the [`plugins/shadowHubCursor`](plugins/shadowHubCursor) folder into `src/userplugins`, build, restart Discord, and turn on **ShadowHubCursor** in the Plugins settings.
+**BetterDiscord:** the plugin has the tail and ripple only; change the theme's options in the file. Download [`ShadowHubCursor.plugin.js`](plugins/ShadowHubCursor.plugin.js), move it into your plugins folder (**Settings → Plugins**, folder icon), and turn it on.
+
+**Vencord, Equicord, or Vesktop:** custom plugins only work if you [build the client mod from source](https://docs.vencord.dev/installing/custom-plugins/). Then:
+
+1. Download [`ShadowHubCursor-vencord-plugin.zip`](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest/download/ShadowHubCursor-vencord-plugin.zip) and extract it.
+2. Put the `shadowHubCursor` folder into `src/userplugins` in your client mod's source folder. Create `userplugins` if it isn't there.
+3. Run `pnpm build`. If Discord isn't using this build yet, also run `pnpm inject`.
+4. Restart Discord, open **Settings → Plugins**, turn on **ShadowHubCursor**, and click its settings icon.
+
+**To update the plugin:** replace the folder with the new one, run `pnpm build`, and press Ctrl+R in Discord. Update the theme file too, because the light settings need the matching version.
 
 ## If something looks wrong
 
@@ -118,9 +133,9 @@ The extension's HUD style has these built in. In the desktop app they need a plu
 
 ## What has been tested
 
-Version 1.2.0 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents, top and left server lists, scrolling 60 servers, and notice banners. The 1.2.0 files have not been checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
+Version 1.3.0 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents and custom colors, every light setting, top and left server lists, scrolling 60 servers, and notice banners. They have not been fully checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
 
-The cursor plugin was checked on the same page, and it builds with Vencord `6955774`. It has not been run inside Discord.
+The plugin's tail, ripple and settings were checked on the same page, and it builds with Vencord `39263b0`. The tail, ripple and press effect have also been confirmed in the Discord app with Vencord. The settings page has not been checked there yet, and the BetterDiscord file has not been run in BetterDiscord.
 
 Run the repository checks with `node scripts/verify.mjs`.
 

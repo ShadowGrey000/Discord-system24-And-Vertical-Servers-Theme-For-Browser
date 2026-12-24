@@ -395,6 +395,7 @@
           <button type="button" class="swatch" data-accent="green" style="--swatch: #50c878" aria-pressed="false">Green</button>
           <button type="button" class="swatch" data-accent="purple" style="--swatch: #b388ff" aria-pressed="false">Purple</button>
           <button type="button" class="swatch" data-accent="amber" style="--swatch: #ffab40" aria-pressed="false">Amber</button>
+          <button type="button" class="swatch" data-accent="custom" style="--swatch: #ff66cc" aria-pressed="false">Any color</button>
         </div>
       </div>
       <div class="media-frame">
@@ -415,6 +416,7 @@
           <li>Refresh your Discord tab.</li>
         </ol>
         <a class="download" href="https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest">Get the extension</a>
+        <p>Click the extension icon to change the style, accent, background lights, and layout.</p>
       </section>
       <section class="panel" aria-labelledby="install-app">
         <span class="panel-label">desktop app</span>
@@ -427,7 +429,8 @@
           <li>Turn on <b>system24 // shadow hub</b>, and turn off other themes.</li>
         </ol>
         <a class="download" href="https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest/download/system24-shadow-hub.theme.css">Get the theme file</a>
-        <p>Accent, animations, and layout options are at the top of the file.</p>
+        <p>Colors, lights, and layout options are at the top of the file.</p>
+        <p>With Vencord, Equicord, or Vesktop, an <a href="https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser#settings-page-mouse-tail-and-click-ripple-optional-plugin">optional plugin</a> adds a settings page inside Discord, a mouse tail, and a click ripple.</p>
       </section>
     </div>
 
@@ -486,7 +489,7 @@
       function show() {
         const classic = version === 'classic';
         img.src = classic ? 'preview/extension-classic.webp' : `preview/${version}-${accent}.webp`;
-        img.alt = versions[version][0] + (classic ? '' : ` with the ${accent} accent`);
+        img.alt = versions[version][0] + (classic ? '' : accent === 'custom' ? ' with a pink accent and separate turquoise lights' : ` with the ${accent} accent`);
         desc.textContent = versions[version][1];
         accents.hidden = classic;
         const swatch = accents.querySelector(`[data-accent="${accent}"]`);

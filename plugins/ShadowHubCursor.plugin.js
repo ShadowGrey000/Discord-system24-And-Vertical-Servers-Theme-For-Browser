@@ -8,6 +8,7 @@
  */
 
 function createCursorEffects() {
+    const enabled = { tail: true, ripple: true };
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const canvas = document.createElement("canvas");
     canvas.id = "shadow-hub-cursor";
@@ -56,18 +57,19 @@ function createCursorEffects() {
         frame = requestAnimationFrame(draw);
     }
     function onMove(event) {
-        if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+        if (!enabled.tail || event.pointerType !== "mouse" || reducedMotion.matches) return;
         points.push({ x: event.clientX, y: event.clientY, life: 1 });
         if (points.length > 26) points.shift();
         wake();
     }
     function onDown(event) {
-        if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+        if (!enabled.ripple || event.pointerType !== "mouse" || reducedMotion.matches) return;
         ripples.push({ x: event.clientX, y: event.clientY, life: 1 });
         wake();
     }
     const options = { passive: true, capture: true };
     return {
+        enabled,
         start() {
             document.body.append(canvas);
             addEventListener("pointermove", onMove, options);

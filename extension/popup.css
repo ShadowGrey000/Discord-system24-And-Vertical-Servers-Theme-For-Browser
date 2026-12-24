@@ -3,7 +3,7 @@
 body { font: inherit; width: 330px; margin: 0; padding: 20px; }
 header { color: #b58bce; font-size: 17px; margin-bottom: 20px; }
 header span { color: #aaa; } small { display: block; font-size: 10px; color: #777; margin-top: 8px; }
-label.switch, label.select { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0; }
+label.switch, .select { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0; }
 input { accent-color: #b58bce; } input[type="checkbox"] { width: 17px; height: 17px; }
 select, button { font: inherit; border: 1px solid #555; color: #ddd; background: #191919; padding: 7px; }
 fieldset { margin: 18px 0; padding: 14px; border: 1px solid #555; } legend { color: #999; }
@@ -13,5 +13,7 @@ button { width: 100%; cursor: pointer; } button:hover, select:focus-visible, but
 p { color: #999; font-size: 11px; line-height: 1.6; } #status { min-height: 16px; font-size: 11px; color: #b58bce; }
 
 body { max-height: 590px; overflow-y: auto; }
-input[type="color"] { width: 42px; height: 28px; padding: 2px; border: 1px solid #555; background: #191919; }
+.select label { white-space: nowrap; }
+.color { display: flex; gap: 8px; }
+input[type="color"] { width: 42px; height: auto; padding: 2px; border: 1px solid #555; background: #191919; cursor: pointer; }
 
