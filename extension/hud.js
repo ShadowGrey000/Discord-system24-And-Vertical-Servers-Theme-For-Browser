@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const GRID = 48;
-  let accent = '';
+  let accent = '', light = '', brightness = 1, speed = 1;
   let scheduled = false;
   const alpha = value => Math.round(Math.max(0, Math.min(1, value)) * 255).toString(16).padStart(2, '0');
 
@@ -38,7 +38,7 @@
     vx: (Math.random() - 0.5) * 0.35, vy: -0.15 - Math.random() * 0.4, size: 1.2 + Math.random() * 1.8, phase: Math.random() * 6.28 }));
   function drawScene(time) {
     sceneFrame = requestAnimationFrame(drawScene);
-    const step = Math.min(3, (time - lastTime) / 16.7);
+    const step = Math.min(3, (time - lastTime) / 16.7) * speed;
     lastTime = time;
     const context = fit(scene);
     beams.forEach((beam, index) => {
@@ -46,13 +46,13 @@
       const tail = beam.head - beam.length * beam.direction;
       const at = position => beam.horizontal ? [position, beam.line] : [beam.line, position];
       const gradient = context.createLinearGradient(...at(tail), ...at(beam.head));
-      gradient.addColorStop(0, accent + '00');
-      gradient.addColorStop(1, accent + alpha(beam.alpha));
+      gradient.addColorStop(0, light + '00');
+      gradient.addColorStop(1, light + alpha(beam.alpha * brightness));
       context.strokeStyle = gradient;
       context.lineWidth = 1.5;
       context.beginPath(); context.moveTo(...at(tail)); context.lineTo(...at(beam.head)); context.stroke();
       const [x, y] = at(beam.head);
-      context.fillStyle = accent + alpha(beam.alpha + 0.35);
+      context.fillStyle = light + alpha((beam.alpha + 0.35) * brightness);
       context.fillRect(x - 1.5, y - 1.5, 3, 3);
       const span = beam.horizontal ? innerWidth : innerHeight;
       if (beam.direction > 0 ? tail > span : tail < 0) beams[index] = spawnBeam(false);
@@ -61,7 +61,7 @@
       particle.x = (particle.x + particle.vx * step + innerWidth) % innerWidth;
       particle.y = (particle.y + particle.vy * step + innerHeight) % innerHeight;
       particle.phase += 0.025 * step;
-      context.fillStyle = accent + alpha(0.42 + 0.22 * Math.sin(particle.phase));
+      context.fillStyle = light + alpha((0.42 + 0.22 * Math.sin(particle.phase)) * brightness);
       context.fillRect(particle.x, particle.y, particle.size, particle.size);
     }
   }
@@ -114,7 +114,9 @@
 
     const animate = host && root.hasAttribute('data-d24-motion') && !reducedMotion.matches;
     scene.hidden = !animate;
-    if (animate && (document.hasFocus() || !root.hasAttribute('data-d24-pause'))) {
+    const paused = !document.hasFocus() && root.hasAttribute('data-d24-pause');
+    backdrop.toggleAttribute('data-d24-paused', paused);
+    if (animate && !paused) {
       if (!sceneFrame) { lastTime = performance.now(); sceneFrame = requestAnimationFrame(drawScene); }
     } else { cancelAnimationFrame(sceneFrame); sceneFrame = 0; }
 
@@ -123,7 +125,11 @@
     else if (!trail.isConnected) document.body.append(trail);
   }
   function restyle() {
-    const value = getComputedStyle(root).getPropertyValue('--d24-accent').trim();
+    const computed = getComputedStyle(root), read = name => computed.getPropertyValue(name).trim();
+    const value = read('--d24-accent');
+    light = read('--d24-light-color') || value || accent;
+    brightness = (parseFloat(read('--d24-light-brightness')) || 75) / 75;
+    speed = (parseFloat(read('--d24-light-speed')) || 100) / 100;
     if (value && value !== accent) {
       accent = value;
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 28 28"><path d="M2 2v22l6.5-5.8L13 26l3.4-1.8-4.5-7.7H21z" fill="#0c0c0c" stroke="${accent}" stroke-width="1.8"/><path d="M4.5 6.2v12.2l3.9-3.6h6.8z" fill="${accent}" opacity=".26"/></svg>`;
@@ -139,7 +145,7 @@
   // Structure only: remount when Discord replaces its background layer.
   new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
   new MutationObserver(restyle).observe(root, { attributes: true,
-    attributeFilter: ['data-d24', 'data-d24-style', 'data-d24-accent', 'data-d24-motion', 'data-d24-pause', 'data-d24-cursor'] });
+    attributeFilter: ['data-d24', 'data-d24-style', 'data-d24-accent', 'data-d24-motion', 'data-d24-pause', 'data-d24-cursor', 'style'] });
   addEventListener('focus', sync);
   addEventListener('blur', sync);
   reducedMotion.addEventListener('change', sync);

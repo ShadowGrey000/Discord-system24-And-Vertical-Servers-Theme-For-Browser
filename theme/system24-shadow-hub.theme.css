@@ -2,7 +2,7 @@
  * @name system24 // shadow hub
  * @description system24 with a top server bar and the shadowgrey000.vercel.app look: near-black panels, accent brackets, and light beams on a grid.
  * @author ShadowGrey000 (based on system24 by refact0r)
- * @version 1.2.0
+ * @version 1.3.0
  * @website https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser
  * @source https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/blob/main/theme/system24-shadow-hub.theme.css
 */
@@ -19,6 +19,9 @@
     --shadow-hub-accent: cyan; /* cyan, red, green, purple, amber (same swatches as the site) */
     --shadow-hub-animations: on; /* off: static background and cursor block, on: moving light beams and blinking cursor block */
     --shadow-hub-pause-unfocused: off; /* off: the light beams keep moving while you use another window, on: they pause until you come back to discord */
+    --shadow-hub-light-brightness: 75%; /* how bright the light beams are, 0% to 100% */
+    --shadow-hub-light-speed: 1; /* how fast the light beams move. 0.5 is half speed, 2 is double */
+    /* --shadow-hub-light-color: #ff4545; */ /* give the light beams their own color. without this line they use the accent */
     --shadow-hub-cursor: on; /* off: normal mouse cursor, on: the site's arrow cursor in the accent color, with a square around it while you press. the mouse tail needs the ShadowHubCursor plugin */
     --shadow-hub-panel-opacity: 84%; /* how solid panels are. lower shows more of the grid behind them, 100% hides it */
 }
@@ -622,13 +625,14 @@ body {
 @container root style(--shadow-hub: on) and style(--shadow-hub-animations: on) {
     #app-mount .bg_Fd0FEH::before,
     #app-mount .bg_Fd0FEH::after {
+        --hub-light: color-mix(in srgb, var(--shadow-hub-light-color, var(--hub-accent)) var(--shadow-hub-light-brightness, 75%), transparent);
         content: '';
         position: absolute;
         pointer-events: none;
         background-repeat: repeat-x;
     }
     #app-mount .bg_Fd0FEH::after {
-        --hub-beam: transparent, rgb(var(--hub-accent-rgb) / 0.75) 180px, transparent 180px;
+        --hub-beam: transparent, var(--hub-light) 180px, transparent 180px;
         inset: 0 0 0 -1440px;
         background-image:
             linear-gradient(90deg, var(--hub-beam)), linear-gradient(90deg, var(--hub-beam)), linear-gradient(90deg, var(--hub-beam)),
@@ -640,10 +644,10 @@ body {
             420px 624px,
             1180px 864px,
             640px 1200px;
-        animation: hub-beam-x 13s linear infinite;
+        animation: hub-beam-x calc(13s / var(--shadow-hub-light-speed, 1)) linear infinite;
     }
     #app-mount .bg_Fd0FEH::before {
-        --hub-beam: transparent, rgb(var(--hub-accent-rgb) / 0.75) 140px, transparent 140px;
+        --hub-beam: transparent, var(--hub-light) 140px, transparent 140px;
         inset: 0 0 -960px 0;
         background-repeat: repeat-y;
         background-image:
@@ -656,7 +660,7 @@ body {
             816px 60px,
             1296px 480px,
             1872px 300px;
-        animation: hub-beam-y 11s linear infinite;
+        animation: hub-beam-y calc(11s / var(--shadow-hub-light-speed, 1)) linear infinite;
     }
 
     #app-mount .titleWrapper_ybUK7Z:not(:has(~ .titleWrapper_ybUK7Z)) > .title_ybUK7Z::after {

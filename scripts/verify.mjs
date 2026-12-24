@@ -62,6 +62,12 @@ onChanged({discordSystem24:{newValue:{style:'hud',motion:false,pause:true}}},'lo
 assert.equal(attrs.get('data-d24-style'),'hud');
 assert(!attrs.has('data-d24-motion') && attrs.has('data-d24-pause') && attrs.has('data-d24-cursor'));
 assert.equal(context.D24.normalize({}).pause, false);
+// Colors are a known name or '#rrggbb'; anything else falls back, so no other text reaches the page's CSS.
+onChanged({discordSystem24:{newValue:{style:'hud',accent:'#FF66CC',lightColor:'green',lightSpeed:200}}},'local');
+assert.deepEqual([attrs.get('data-d24-accent'),properties.get('--d24-custom'),properties.get('--d24-light-color'),properties.get('--d24-light-speed')],['custom','#ff66cc','#50c878','200%']);
+onChanged({discordSystem24:{newValue:{style:'hud',accent:'#fff;}',lightColor:'toString'}}},'local');
+assert.deepEqual([attrs.get('data-d24-accent'),properties.get('--d24-custom'),properties.get('--d24-light-color')],['purple','','']);
+assert.equal(context.D24.withStyle(context.D24.normalize({accent:'#ff66cc'}),'hud').accent,'#ff66cc');
 onChanged({discordSystem24:{newValue:{enabled:false}}},'sync');
 assert(attrs.has('data-d24'), 'Other storage areas must be ignored');
 for (const pathname of ['/login','/register','/','/developers/applications']) {
@@ -78,10 +84,10 @@ for (const name of manifest.content_scripts[0].css) {
 // The only files Discord's page may load are the bundled HUD wallpapers.
 assert.deepEqual(manifest.web_accessible_resources,[{resources:['hud/*.webp'],matches:['https://discord.com/*']}]);
 const wallpapers = [...read('hud.css').matchAll(/__MSG_@@extension_id__\/([\w/.]+)/g)].map(match => match[1]);
-assert.equal(wallpapers.length,5);
+assert.equal(new Set(wallpapers).size,5);
 for (const name of wallpapers) assert(fs.existsSync(path.join(dir,name)), name);
 const popup = read('popup.html');
-for (const id of ['enabled','horizontal','labels','glow','style','motion','pause','cursor','accent',...Object.keys(context.D24.controls)]) assert(popup.includes(`id="${id}"`), id);
+for (const id of ['enabled','horizontal','labels','glow','style','motion','pause','cursor','accent','accentColor','lightColor','lightColorColor',...Object.keys(context.D24.controls)]) assert(popup.includes(`id="${id}"`), id);
 // Navigation regression: Home is outside the native scroll tree, survives rail
 // replacement, and leaves native scrolling alone when the theme is disabled.
 class Element {
@@ -141,6 +147,14 @@ const classes = css => new Set(css.match(/\.[a-z][A-Za-z]*_[\w-]{6}(?![\w-])/g))
 const barCss = theme.slice(theme.indexOf('@property --horizontal-servers'),theme.indexOf('window buttons sit on the channel header'));
 const known = classes(read('horizontal.css'));
 for (const name of classes(barCss)) assert(known.has(name), name+' is not in extension/horizontal.css');
+// The plugin's settings must drive options that exist in the theme, and build the same cursors.
+const controls = await import(new URL('../plugins/shadowHubCursor/controls.js', import.meta.url));
+for (const [name] of controls.themeCss({ lightColor:'#123456' }).matchAll(/--[\w-]+(?=:)/g)) assert(theme.includes(name+':'), name+' is not a theme option');
+for (const color of Object.values(controls.swatches)) for (const [name,value] of Object.entries(controls.accentVariables(color)))
+  if (name !== '--hub-accent-bg') assert(theme.includes(`${name}: ${value};`), `${name} for ${color} must match the theme`);
+const defaultCss = controls.themeCss({});
+for (const [,name,value] of defaultCss.matchAll(/(--[\w-]+): (.+);/g)) assert(theme.includes(`${name}: ${value};`), `Default ${name} must match the theme`);
+assert.equal(controls.themeCss({ accent:'red;}', lightColor:'x', lightSpeed:NaN, panelOpacity:'1' }), defaultCss, 'Bad values must fall back to defaults');
 // The BetterDiscord plugin must be a single file, so it carries a copy of the shared effects.
 const plugins = path.join(dir,'..','plugins');
 const effects = fs.readFileSync(path.join(plugins,'shadowHubCursor','effects.js'),'utf8').replace(/\r/g,'');

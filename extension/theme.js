@@ -13,7 +13,9 @@
     root.toggleAttribute('data-d24-pause', settings.pause);
     root.toggleAttribute('data-d24-cursor', settings.cursor);
     root.setAttribute('data-d24-style', settings.style);
-    root.setAttribute('data-d24-accent', settings.accent);
+    root.setAttribute('data-d24-accent', D24.isHex(settings.accent) ? 'custom' : settings.accent);
+    root.style.setProperty('--d24-custom', D24.isHex(settings.accent) ? settings.accent : '');
+    root.style.setProperty('--d24-light-color', D24.hex(settings.lightColor));
     for (const [key, spec] of Object.entries(D24.controls)) root.style.setProperty(spec.css, settings[key] + spec.unit);
   }
   apply();
