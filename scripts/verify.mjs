@@ -58,9 +58,10 @@ assert(!attrs.has('data-d24'), 'Delayed initial read must not overwrite a newer 
 onChanged({discordSystem24:{newValue:{enabled:true,horizontal:false,labels:false}}},'local');
 assert(attrs.has('data-d24') && !attrs.has('data-d24-horizontal') && !attrs.has('data-d24-labels'));
 assert.equal(attrs.get('data-d24-style'),'classic');
-onChanged({discordSystem24:{newValue:{style:'hud',motion:false}}},'local');
+onChanged({discordSystem24:{newValue:{style:'hud',motion:false,pause:true}}},'local');
 assert.equal(attrs.get('data-d24-style'),'hud');
-assert(!attrs.has('data-d24-motion') && attrs.has('data-d24-cursor'));
+assert(!attrs.has('data-d24-motion') && attrs.has('data-d24-pause') && attrs.has('data-d24-cursor'));
+assert.equal(context.D24.normalize({}).pause, false);
 onChanged({discordSystem24:{newValue:{enabled:false}}},'sync');
 assert(attrs.has('data-d24'), 'Other storage areas must be ignored');
 for (const pathname of ['/login','/register','/','/developers/applications']) {
@@ -80,7 +81,7 @@ const wallpapers = [...read('hud.css').matchAll(/__MSG_@@extension_id__\/([\w/.]
 assert.equal(wallpapers.length,5);
 for (const name of wallpapers) assert(fs.existsSync(path.join(dir,name)), name);
 const popup = read('popup.html');
-for (const id of ['enabled','horizontal','labels','glow','style','motion','cursor','accent',...Object.keys(context.D24.controls)]) assert(popup.includes(`id="${id}"`), id);
+for (const id of ['enabled','horizontal','labels','glow','style','motion','pause','cursor','accent',...Object.keys(context.D24.controls)]) assert(popup.includes(`id="${id}"`), id);
 // Navigation regression: Home is outside the native scroll tree, survives rail
 // replacement, and leaves native scrolling alone when the theme is disabled.
 class Element {
@@ -140,4 +141,10 @@ const classes = css => new Set(css.match(/\.[a-z][A-Za-z]*_[\w-]{6}(?![\w-])/g))
 const barCss = theme.slice(theme.indexOf('@property --horizontal-servers'),theme.indexOf('window buttons sit on the channel header'));
 const known = classes(read('horizontal.css'));
 for (const name of classes(barCss)) assert(known.has(name), name+' is not in extension/horizontal.css');
-console.log('PASS: resources, permissions, scripts, preferences, live updates, disable, startup race, route exclusions, offline assets, pinned Home lifecycle, mouse/trackpad scrolling, and the desktop theme file.');
+// The BetterDiscord plugin must be a single file, so it carries a copy of the shared effects.
+const plugins = path.join(dir,'..','plugins');
+const effects = fs.readFileSync(path.join(plugins,'shadowHubCursor','effects.js'),'utf8').replace(/\r/g,'');
+const bdPlugin = fs.readFileSync(path.join(plugins,'ShadowHubCursor.plugin.js'),'utf8').replace(/\r/g,'');
+new vm.Script(bdPlugin);
+assert(bdPlugin.includes(effects.slice(effects.indexOf('export function')+7)),'BetterDiscord plugin must match shadowHubCursor/effects.js');
+console.log('PASS: resources, permissions, scripts, preferences, live updates, disable, startup race, route exclusions, offline assets, pinned Home lifecycle, mouse/trackpad scrolling, the desktop theme file, and the cursor plugins.');

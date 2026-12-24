@@ -10,6 +10,7 @@
     root.toggleAttribute('data-d24-labels', settings.labels);
     root.toggleAttribute('data-d24-glow', settings.glow);
     root.toggleAttribute('data-d24-motion', settings.motion);
+    root.toggleAttribute('data-d24-pause', settings.pause);
     root.toggleAttribute('data-d24-cursor', settings.cursor);
     root.setAttribute('data-d24-style', settings.style);
     root.setAttribute('data-d24-accent', settings.accent);
