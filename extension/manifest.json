@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Discord // system24",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A system24 theme for Discord web: top server bar, labeled square panels, monospace text, and purple accents.",
   "permissions": ["storage"],
   "content_scripts": [{

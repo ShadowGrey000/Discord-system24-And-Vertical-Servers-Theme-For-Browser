@@ -38,7 +38,7 @@ These previews show a sample page with invented users, styled by Discord's publi
 
 ### Install
 
-1. Download `Discord-system24-extension-1.1.0.zip` from the [latest release](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest) and extract it.
+1. Download `Discord-system24-extension-1.2.0.zip` from the [latest release](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest) and extract it.
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted `extension` folder.
 4. Refresh your Discord tab.
@@ -118,7 +118,7 @@ The extension's HUD style has these built in. In the desktop app they need a plu
 
 ## What has been tested
 
-Version 1.1.0 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents, top and left server lists, scrolling 60 servers, and notice banners. The 1.1.0 files have not been checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
+Version 1.2.0 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents, top and left server lists, scrolling 60 servers, and notice banners. The 1.2.0 files have not been checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
 
 The cursor plugin was checked on the same page, and it builds with Vencord `6955774`. It has not been run inside Discord.
 
