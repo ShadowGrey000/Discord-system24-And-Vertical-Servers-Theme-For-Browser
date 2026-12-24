@@ -1,15 +1,15 @@
 /* Keep Discord's native vertical list coordinates for focus, drag, folders,
    and scroll-into-view. Rotate only its viewport inside an unrotated frame. */
-html[data-d24][data-d24-horizontal] .base__5e434 {
+html[data-d24][data-d24-horizontal] .base_pog62O {
   --d24-channel-width: clamp(220px, calc(var(--custom-guild-sidebar-width) - var(--custom-guild-list-width)), 480px);
   --d24-nav-size: calc(var(--guildbar-avatar-size) + var(--custom-guild-list-padding) * 2 + var(--border-thickness) * 2 + 6px + var(--gap));
   grid-template-areas: 'titleBar titleBar' 'guildsList guildsList' 'notice notice' 'channelsList page';
   grid-template-columns: [start] calc(var(--d24-channel-width) + var(--gap) * 2) [channelsEnd] 1fr [end];
   grid-template-rows: [top] var(--custom-app-top-bar-height) [titleBarEnd] var(--d24-nav-size) [navEnd] min-content [noticeEnd] 1fr [end];
 }
-html[data-d24][data-d24-horizontal] .content__5e434 { margin-top: 0; }
-html[data-d24][data-d24-horizontal] .sidebar__5e434:not(.hidden__5e434) { display: contents; }
-html[data-d24][data-d24-horizontal] .guilds__5e434 {
+html[data-d24][data-d24-horizontal] .content_pog62O { margin-top: 0; }
+html[data-d24][data-d24-horizontal] .sidebar_pog62O:not(.hidden_pog62O) { display: contents; }
+html[data-d24][data-d24-horizontal] .guilds_pog62O {
   container-type: inline-size;
   grid-area: guildsList;
   position: relative !important;
@@ -20,7 +20,7 @@ html[data-d24][data-d24-horizontal] .guilds__5e434 {
   rotate: none;
   overflow: visible;
 }
-html[data-d24][data-d24-horizontal] .tree_ef3116 {
+html[data-d24][data-d24-horizontal] .tree_5dqHTG {
   position: absolute;
   top: 0;
   left: calc(var(--guildbar-avatar-size) + var(--custom-guild-list-padding) * 2 + var(--gap));
@@ -34,7 +34,7 @@ html[data-d24][data-d24-horizontal] .tree_ef3116 {
   transform-origin: top left;
   transform: rotate(-90deg) translateX(-100%);
 }
-html[data-d24][data-d24-horizontal] .scroller_ef3116 {
+html[data-d24][data-d24-horizontal] .scroller_5dqHTG {
   width: 100%;
   min-width: 0;
   min-height: 0;
@@ -46,13 +46,13 @@ html[data-d24][data-d24-horizontal] .scroller_ef3116 {
   overflow-anchor: none;
   scrollbar-width: thin;
 }
-html[data-d24][data-d24-horizontal] .scroller_ef3116::-webkit-scrollbar { width: 6px; height: 0; }
-html[data-d24][data-d24-horizontal] .scroller_ef3116::-webkit-scrollbar-thumb { background: var(--text-muted); }
-html[data-d24][data-d24-horizontal] :is(.wrapper__6e9f8, .folderPreview__48112, .folderIconWrapper__48112, .lowerBadge_cc5dd2, .upperBadge_cc5dd2) { rotate: 90deg; }
-html[data-d24][data-d24-horizontal] .childWrapper__6e9f8 { rotate: none; }
+html[data-d24][data-d24-horizontal] .scroller_5dqHTG::-webkit-scrollbar { width: 6px; height: 0; }
+html[data-d24][data-d24-horizontal] .scroller_5dqHTG::-webkit-scrollbar-thumb { background: var(--text-muted); }
+html[data-d24][data-d24-horizontal] :is(.wrapper_JJ-hgR, .folderPreview_RTMSuZ, .folderIconWrapper_RTMSuZ, .lowerBadge_hqZPsU, .upperBadge_hqZPsU) { rotate: 90deg; }
+html[data-d24][data-d24-horizontal] .childWrapper_JJ-hgR { rotate: none; }
 /* Home is pinned outside the scroller. Native unread badges remain on servers;
    vertical rail NEW overlays would cover the first/last icon after rotation. */
-html[data-d24][data-d24-horizontal] :is(.listItem__650eb:has([data-list-item-id='guildsnav___home']), [data-guilds-bar-home], .unreadMentionsIndicatorTop_ef3116, .unreadMentionsIndicatorBottom_ef3116) { display: none !important; }
+html[data-d24][data-d24-horizontal] :is(.listItem_rwEpIL:has([data-list-item-id='guildsnav___home']), [data-guilds-bar-home], .unreadMentionsIndicatorTop_5dqHTG, .unreadMentionsIndicatorBottom_5dqHTG) { display: none !important; }
 html[data-d24] [data-d24-home] { display: none; }
 html[data-d24][data-d24-horizontal] [data-d24-home] {
   position: absolute;
@@ -69,24 +69,24 @@ html[data-d24][data-d24-horizontal] [data-d24-home] {
 }
 html[data-d24][data-d24-horizontal] [data-d24-home]:hover { background: var(--accent-1); }
 html[data-d24][data-d24-horizontal] [data-d24-home] svg { width: 70%; height: 70%; fill: currentColor; }
-html[data-d24][data-d24-horizontal] .sidebarList__5e434 {
+html[data-d24][data-d24-horizontal] .sidebarList_pog62O {
   width: var(--d24-channel-width);
   margin: 0 var(--gap) calc(var(--custom-app-panels-height, 0px) + var(--gap) * 2);
 }
-html[data-d24][data-d24-horizontal] .panels__5e434 {
+html[data-d24][data-d24-horizontal] .panels_pog62O {
   position: absolute;
   left: var(--gap);
   right: auto;
   bottom: var(--gap);
   width: var(--d24-channel-width);
 }
-html[data-d24][data-d24-horizontal] .sidebarResizeHandle__5e434 {
+html[data-d24][data-d24-horizontal] .sidebarResizeHandle_pog62O {
   position: absolute;
   left: calc(var(--d24-channel-width) + var(--gap));
   top: calc(var(--custom-app-top-bar-height) + var(--d24-nav-size));
   bottom: var(--gap);
 }
-html[data-d24][data-d24-horizontal] .base__5e434[data-fullscreen='true'] {
+html[data-d24][data-d24-horizontal] .base_pog62O[data-fullscreen='true'] {
   grid-template-rows: [top] min-content [titleBarEnd] 0px [navEnd] min-content [noticeEnd] 1fr [end];
 }
-html[data-d24][data-d24-horizontal] .base__5e434[data-fullscreen='true'] .guilds__5e434 { display: none; }
+html[data-d24][data-d24-horizontal] .base_pog62O[data-fullscreen='true'] .guilds_pog62O { display: none; }

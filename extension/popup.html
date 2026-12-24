@@ -2,9 +2,14 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Discord // system24</title><link rel="stylesheet" href="popup.css"></head>
 <body>
-  <header>Discord <span>// system24</span><small>WEB THEME · v1.0.1</small></header>
+  <header>Discord <span>// system24</span><small>WEB THEME · v1.1.0</small></header>
   <label class="switch"><span>Theme enabled</span><input id="enabled" type="checkbox"></label>
-  <label class="select"><span>Accent</span><select id="accent"><option value="purple">Purple · reference</option><option value="green">Green</option><option value="cyan">Cyan</option><option value="red">Red</option></select></label>
+  <label class="select"><span>Style</span><select id="style"><option value="classic">Classic · system24</option><option value="hud">HUD · shadowgrey000</option></select></label>
+  <label class="select"><span>Accent</span><select id="accent"><option value="purple">Purple</option><option value="green">Green</option><option value="cyan">Cyan</option><option value="red">Red</option><option value="amber">Amber</option></select></label>
+  <fieldset id="hud" hidden><legend>HUD</legend>
+    <label class="switch"><span>Moving background</span><input id="motion" type="checkbox"></label>
+    <label class="switch"><span>Accent cursor and trail</span><input id="cursor" type="checkbox"></label>
+  </fieldset>
   <fieldset><legend>Layout</legend>
     <label class="switch"><span>Server bar at the top</span><input id="horizontal" type="checkbox"></label>
     <label class="switch"><span>Panel labels</span><input id="labels" type="checkbox"></label>
