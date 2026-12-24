@@ -18,6 +18,7 @@
     --shadow-hub: on; /* off: normal system24 look, on: shadow hub look. WHILE ON, IT OVERRIDES THE FONT, BORDER THICKNESS AND COLOR OPTIONS BELOW */
     --shadow-hub-accent: cyan; /* cyan, red, green, purple, amber (same swatches as the site) */
     --shadow-hub-animations: on; /* off: static background and cursor block, on: moving light beams and blinking cursor block */
+    --shadow-hub-pause-unfocused: off; /* off: the light beams keep moving while you use another window, on: they pause until you come back to discord */
     --shadow-hub-cursor: on; /* off: normal mouse cursor, on: the site's arrow cursor in the accent color, with a square around it while you press. the mouse tail needs the ShadowHubCursor plugin */
     --shadow-hub-panel-opacity: 84%; /* how solid panels are. lower shows more of the grid behind them, 100% hides it */
 }
@@ -355,6 +356,12 @@ body {
     initial-value: on;
 }
 
+@property --shadow-hub-pause-unfocused {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: off;
+}
+
 @property --shadow-hub-cursor {
     syntax: 'off | on';
     inherits: false;
@@ -662,6 +669,13 @@ body {
         #app-mount .titleWrapper_ybUK7Z > .title_ybUK7Z::after {
             animation: none !important;
         }
+    }
+}
+
+@container root style(--shadow-hub: on) and style(--shadow-hub-pause-unfocused: on) {
+    html:not(.app-focused) #app-mount .bg_Fd0FEH::before,
+    html:not(.app-focused) #app-mount .bg_Fd0FEH::after {
+        animation-play-state: paused;
     }
 }
 

@@ -58,9 +58,10 @@ assert(!attrs.has('data-d24'), 'Delayed initial read must not overwrite a newer 
 onChanged({discordSystem24:{newValue:{enabled:true,horizontal:false,labels:false}}},'local');
 assert(attrs.has('data-d24') && !attrs.has('data-d24-horizontal') && !attrs.has('data-d24-labels'));
 assert.equal(attrs.get('data-d24-style'),'classic');
-onChanged({discordSystem24:{newValue:{style:'hud',motion:false}}},'local');
+onChanged({discordSystem24:{newValue:{style:'hud',motion:false,pause:true}}},'local');
 assert.equal(attrs.get('data-d24-style'),'hud');
-assert(!attrs.has('data-d24-motion') && attrs.has('data-d24-cursor'));
+assert(!attrs.has('data-d24-motion') && attrs.has('data-d24-pause') && attrs.has('data-d24-cursor'));
+assert.equal(context.D24.normalize({}).pause, false);
 onChanged({discordSystem24:{newValue:{enabled:false}}},'sync');
 assert(attrs.has('data-d24'), 'Other storage areas must be ignored');
 for (const pathname of ['/login','/register','/','/developers/applications']) {
@@ -80,7 +81,7 @@ const wallpapers = [...read('hud.css').matchAll(/__MSG_@@extension_id__\/([\w/.]
 assert.equal(wallpapers.length,5);
 for (const name of wallpapers) assert(fs.existsSync(path.join(dir,name)), name);
 const popup = read('popup.html');
-for (const id of ['enabled','horizontal','labels','glow','style','motion','cursor','accent',...Object.keys(context.D24.controls)]) assert(popup.includes(`id="${id}"`), id);
+for (const id of ['enabled','horizontal','labels','glow','style','motion','pause','cursor','accent',...Object.keys(context.D24.controls)]) assert(popup.includes(`id="${id}"`), id);
 // Navigation regression: Home is outside the native scroll tree, survives rail
 // replacement, and leaves native scrolling alone when the theme is disabled.
 class Element {

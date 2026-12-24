@@ -2,7 +2,7 @@
   'use strict';
   let settings;
   let saving = Promise.resolve();
-  const ids = ['enabled', 'horizontal', 'labels', 'glow', 'style', 'motion', 'cursor', 'accent', ...Object.keys(D24.controls)];
+  const ids = ['enabled', 'horizontal', 'labels', 'glow', 'style', 'motion', 'pause', 'cursor', 'accent', ...Object.keys(D24.controls)];
   const status = document.getElementById('status');
   function render() {
     for (const id of ids) {
