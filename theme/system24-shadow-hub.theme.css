@@ -656,12 +656,6 @@ body {
         animation: hub-blink 1s steps(1) infinite;
     }
 
-    /* pause while discord isn't the focused window */
-    html:not(.app-focused) #app-mount .bg_Fd0FEH::before,
-    html:not(.app-focused) #app-mount .bg_Fd0FEH::after {
-        animation-play-state: paused;
-    }
-
     @media (prefers-reduced-motion: reduce) {
         #app-mount .bg_Fd0FEH::before,
         #app-mount .bg_Fd0FEH::after,

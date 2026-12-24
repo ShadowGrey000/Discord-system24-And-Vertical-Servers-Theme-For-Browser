@@ -107,7 +107,7 @@ The extension's HUD style has these built in. In the desktop app they need a plu
 - **Discord looks unstyled after an update.** Discord renames its CSS classes now and then. Check for a newer version here, then [open an issue](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/issues).
 - **The layout is broken or mixed.** Use one theme at a time. Don't run the extension together with a Vencord theme in the browser.
 - **The font is different.** The extension uses fonts installed on your computer: Cascadia Mono, DM Mono, Consolas, or another monospace font. Cascadia Mono comes with Windows 11.
-- **Animations don't move.** Both versions pause them while Discord isn't focused, and turn them off if your system is set to reduce motion.
+- **Animations don't move.** Both versions turn them off if your system is set to reduce motion. They keep moving while you use another window, and stop when Discord is minimized or its tab is hidden.
 
 ## Privacy
 

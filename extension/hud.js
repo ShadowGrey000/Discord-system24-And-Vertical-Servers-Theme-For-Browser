@@ -17,8 +17,8 @@
     return context;
   }
 
-  // Light beams on the grid and drifting particles. Only drawn while the window
-  // is focused, so an idle Discord tab costs nothing.
+  // Light beams on the grid and drifting particles. They keep moving while another
+  // window has focus; the browser stops the frames when the tab is hidden.
   const backdrop = document.createElement('div');
   backdrop.setAttribute('data-d24-backdrop', '');
   backdrop.setAttribute('aria-hidden', 'true');
@@ -113,7 +113,7 @@
 
     const animate = host && root.hasAttribute('data-d24-motion') && !reducedMotion.matches;
     scene.hidden = !animate;
-    if (animate && document.hasFocus()) {
+    if (animate) {
       if (!sceneFrame) { lastTime = performance.now(); sceneFrame = requestAnimationFrame(drawScene); }
     } else { cancelAnimationFrame(sceneFrame); sceneFrame = 0; }
 
@@ -139,8 +139,6 @@
   new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
   new MutationObserver(restyle).observe(root, { attributes: true,
     attributeFilter: ['data-d24', 'data-d24-style', 'data-d24-accent', 'data-d24-motion', 'data-d24-cursor'] });
-  addEventListener('focus', sync);
-  addEventListener('blur', sync);
   reducedMotion.addEventListener('change', sync);
   restyle();
 })();
