@@ -88,11 +88,19 @@ Open the theme file in a text editor. The options are at the top, each with a co
 | `--shadow-hub` | `on`, `off` | The look in the previews. `off` gives plain system24 with the colors and font set in the file. |
 | `--shadow-hub-accent` | `cyan`, `red`, `green`, `purple`, `amber` | Accent color |
 | `--shadow-hub-animations` | `on`, `off` | Moving light beams and blinking cursor block |
-| `--shadow-hub-cursor` | `on`, `off` | Accent-colored mouse cursor |
+| `--shadow-hub-cursor` | `on`, `off` | Accent-colored mouse cursor, with a square around it while you press |
 | `--shadow-hub-panel-opacity` | `0%` to `100%` | How solid the panels are. `100%` hides the grid |
 | `--horizontal-servers` | `on`, `off` | Server list along the top or on the left |
 | `--server-icon-size` | such as `48px` | Size of the server icons in the top bar |
 | `--transparent-calls` | `on`, `off` | Removes the black background behind calls |
+
+### Mouse tail and click ripple (optional plugin)
+
+The extension's HUD style has these built in. In the desktop app they need a plugin, because a theme is only CSS and can't follow the mouse. The plugin uses your theme's accent color and turns itself off if your system is set to reduce motion.
+
+**BetterDiscord:** download [`ShadowHubCursor.plugin.js`](plugins/ShadowHubCursor.plugin.js), move it into your plugins folder (**Settings → Plugins**, folder icon), and turn it on.
+
+**Vencord, Equicord, or Vesktop:** custom plugins only work if you [build the client mod from source](https://docs.vencord.dev/installing/custom-plugins/). Copy the [`plugins/shadowHubCursor`](plugins/shadowHubCursor) folder into `src/userplugins`, build, restart Discord, and turn on **ShadowHubCursor** in the Plugins settings.
 
 ## If something looks wrong
 
@@ -111,14 +119,17 @@ Open the theme file in a text editor. The options are at the top, each with a co
 
 Version 1.1.0 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents, top and left server lists, scrolling 60 servers, and notice banners. The 1.1.0 files have not been checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
 
+The cursor plugin was checked on the same page, and it builds with Vencord `6955774`. It has not been run inside Discord.
+
 Run the repository checks with `node scripts/verify.mjs`.
 
 ## Repository layout
 
 - [`extension/`](extension/): the browser extension
 - [`theme/`](theme/): the desktop app theme
+- [`plugins/`](plugins/): the optional mouse tail and click ripple for the desktop app
 - [`docs/`](docs/): preview images and the [preview site](https://shadowgrey000.github.io/Discord-system24-And-Vertical-Servers-Theme-For-Browser/)
-- [`scripts/verify.mjs`](scripts/verify.mjs): checks for both versions
+- [`scripts/verify.mjs`](scripts/verify.mjs): checks for the extension, theme, and plugins
 
 ## License
 

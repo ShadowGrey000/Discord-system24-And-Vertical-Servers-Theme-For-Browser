@@ -140,4 +140,10 @@ const classes = css => new Set(css.match(/\.[a-z][A-Za-z]*_[\w-]{6}(?![\w-])/g))
 const barCss = theme.slice(theme.indexOf('@property --horizontal-servers'),theme.indexOf('window buttons sit on the channel header'));
 const known = classes(read('horizontal.css'));
 for (const name of classes(barCss)) assert(known.has(name), name+' is not in extension/horizontal.css');
-console.log('PASS: resources, permissions, scripts, preferences, live updates, disable, startup race, route exclusions, offline assets, pinned Home lifecycle, mouse/trackpad scrolling, and the desktop theme file.');
+// The BetterDiscord plugin must be a single file, so it carries a copy of the shared effects.
+const plugins = path.join(dir,'..','plugins');
+const effects = fs.readFileSync(path.join(plugins,'shadowHubCursor','effects.js'),'utf8').replace(/\r/g,'');
+const bdPlugin = fs.readFileSync(path.join(plugins,'ShadowHubCursor.plugin.js'),'utf8').replace(/\r/g,'');
+new vm.Script(bdPlugin);
+assert(bdPlugin.includes(effects.slice(effects.indexOf('export function')+7)),'BetterDiscord plugin must match shadowHubCursor/effects.js');
+console.log('PASS: resources, permissions, scripts, preferences, live updates, disable, startup race, route exclusions, offline assets, pinned Home lifecycle, mouse/trackpad scrolling, the desktop theme file, and the cursor plugins.');
