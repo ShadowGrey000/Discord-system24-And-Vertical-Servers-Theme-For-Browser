@@ -11,6 +11,7 @@ html[data-d24] {
 html[data-d24][data-d24-accent='green'] { --d24-hue: 170; }
 html[data-d24][data-d24-accent='cyan'] { --d24-hue: 215; }
 html[data-d24][data-d24-accent='red'] { --d24-hue: 0; }
+html[data-d24][data-d24-accent='amber'] { --d24-hue: 75; }
 html[data-d24] body {
   --font: 'DM Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace;
   --code-font: var(--font);
@@ -41,7 +42,7 @@ html[data-d24][data-d24-glow] :is(a, button, [role='button']):hover {
 }
 
 /* Native fullscreen removes the nav strip and the horizontal layout offset. */
-html[data-d24][data-d24-horizontal] :fullscreen .guilds__5e434 { display: none; }
+html[data-d24][data-d24-horizontal] :fullscreen .guilds_pog62O { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html[data-d24] body { --d24-animations: off; --border-hover-transition: 0s; --list-item-transition: 0s; }
 }
