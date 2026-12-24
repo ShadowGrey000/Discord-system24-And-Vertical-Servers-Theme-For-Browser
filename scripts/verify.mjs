@@ -141,6 +141,14 @@ const classes = css => new Set(css.match(/\.[a-z][A-Za-z]*_[\w-]{6}(?![\w-])/g))
 const barCss = theme.slice(theme.indexOf('@property --horizontal-servers'),theme.indexOf('window buttons sit on the channel header'));
 const known = classes(read('horizontal.css'));
 for (const name of classes(barCss)) assert(known.has(name), name+' is not in extension/horizontal.css');
+// The plugin's settings must drive options that exist in the theme, and build the same cursors.
+const controls = await import(new URL('../plugins/shadowHubCursor/controls.js', import.meta.url));
+for (const [name] of controls.themeCss({ lightColor:'#123456' }).matchAll(/--[\w-]+(?=:)/g)) assert(theme.includes(name+':'), name+' is not a theme option');
+for (const color of Object.values(controls.swatches)) for (const [name,value] of Object.entries(controls.accentVariables(color)))
+  if (name !== '--hub-accent-bg') assert(theme.includes(`${name}: ${value};`), `${name} for ${color} must match the theme`);
+const defaultCss = controls.themeCss({});
+for (const [,name,value] of defaultCss.matchAll(/(--[\w-]+): (.+);/g)) assert(theme.includes(`${name}: ${value};`), `Default ${name} must match the theme`);
+assert.equal(controls.themeCss({ accent:'red;}', lightColor:'x', lightSpeed:NaN, panelOpacity:'1' }), defaultCss, 'Bad values must fall back to defaults');
 // The BetterDiscord plugin must be a single file, so it carries a copy of the shared effects.
 const plugins = path.join(dir,'..','plugins');
 const effects = fs.readFileSync(path.join(plugins,'shadowHubCursor','effects.js'),'utf8').replace(/\r/g,'');
