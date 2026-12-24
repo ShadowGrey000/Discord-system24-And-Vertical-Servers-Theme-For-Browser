@@ -12,6 +12,13 @@ html[data-d24][data-d24-accent='green'] { --d24-hue: 170; }
 html[data-d24][data-d24-accent='cyan'] { --d24-hue: 215; }
 html[data-d24][data-d24-accent='red'] { --d24-hue: 0; }
 html[data-d24][data-d24-accent='amber'] { --d24-hue: 75; }
+html[data-d24][data-d24-accent='custom'] {
+  --accent-1: color-mix(in srgb, var(--d24-custom), white 12%);
+  --accent-2: var(--d24-custom);
+  --accent-3: color-mix(in srgb, var(--d24-custom), black 8%);
+  --accent-4: color-mix(in srgb, var(--d24-custom), black 18%);
+  --accent-5: color-mix(in srgb, var(--d24-custom), black 28%);
+}
 html[data-d24] body {
   --font: 'DM Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace;
   --code-font: var(--font);
