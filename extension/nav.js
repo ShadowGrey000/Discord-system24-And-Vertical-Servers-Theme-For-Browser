@@ -9,10 +9,10 @@
     scheduled = false;
     // Prefer native navigation so an active call does not need a page reload.
     if (pendingHome) {
-      const friends = document.querySelector('.sidebarList__5e434 a[href="/channels/@me"]');
+      const friends = document.querySelector('.sidebarList_pog62O a[href="/channels/@me"]');
       if (friends) { pendingHome = false; friends.click(); }
     }
-    const nav = document.querySelector('.guilds__5e434');
+    const nav = document.querySelector('.guilds_pog62O');
     if (!nav) return;
     const previous = nav.querySelector('[data-d24-home]');
     if (!active()) { previous?.remove(); return; }
@@ -26,7 +26,7 @@
       home.setAttribute('title', 'Discord Home — Friends');
       home.addEventListener('click', event => {
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        const friends = document.querySelector('.sidebarList__5e434 a[href="/channels/@me"]');
+        const friends = document.querySelector('.sidebarList_pog62O a[href="/channels/@me"]');
         const nativeHome = nav.querySelector('[data-list-item-id="guildsnav___home"]');
         if (friends) { event.preventDefault(); friends.click(); }
         else if (nativeHome) {
@@ -50,7 +50,7 @@
       bound.add(nav);
       nav.addEventListener('wheel', event => {
         if (!active() || event.ctrlKey) return;
-        const scroller = nav.querySelector('.scroller_ef3116');
+        const scroller = nav.querySelector('.scroller_5dqHTG');
         if (!scroller || scroller.scrollHeight <= scroller.clientHeight) return;
         const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
         const scale = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? scroller.clientHeight : 1;
