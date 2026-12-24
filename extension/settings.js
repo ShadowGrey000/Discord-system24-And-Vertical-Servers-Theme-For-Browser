@@ -11,14 +11,14 @@
     hud: { accent: 'cyan', borderWidth: 1 }
   };
   const accents = ['purple', 'green', 'cyan', 'red', 'amber'];
-  const defaults = { enabled: true, horizontal: true, labels: true, glow: false, style: 'classic', motion: true, cursor: true,
+  const defaults = { enabled: true, horizontal: true, labels: true, glow: false, style: 'classic', motion: true, pause: false, cursor: true,
     accent: styles.classic.accent,
     ...Object.fromEntries(Object.entries(controls).map(([key, spec]) => [key, spec.value])) };
   function normalize(value) {
     const values = value && typeof value === 'object' ? value : {};
     const result = { enabled: values.enabled !== false, horizontal: values.horizontal !== false,
       labels: values.labels !== false, glow: values.glow === true,
-      style: Object.hasOwn(styles, values.style) ? values.style : 'classic', motion: values.motion !== false, cursor: values.cursor !== false,
+      style: Object.hasOwn(styles, values.style) ? values.style : 'classic', motion: values.motion !== false, pause: values.pause === true, cursor: values.cursor !== false,
       accent: accents.includes(values.accent) ? values.accent : 'purple' };
     for (const [key, spec] of Object.entries(controls)) {
       const number = Number(values[key] ?? spec.value);

@@ -88,6 +88,7 @@ Open the theme file in a text editor. The options are at the top, each with a co
 | `--shadow-hub` | `on`, `off` | The look in the previews. `off` gives plain system24 with the colors and font set in the file. |
 | `--shadow-hub-accent` | `cyan`, `red`, `green`, `purple`, `amber` | Accent color |
 | `--shadow-hub-animations` | `on`, `off` | Moving light beams and blinking cursor block |
+| `--shadow-hub-pause-unfocused` | `on`, `off` | Pause the light beams while you use another window. Off by default |
 | `--shadow-hub-cursor` | `on`, `off` | Accent-colored mouse cursor, with a square around it while you press |
 | `--shadow-hub-panel-opacity` | `0%` to `100%` | How solid the panels are. `100%` hides the grid |
 | `--horizontal-servers` | `on`, `off` | Server list along the top or on the left |
@@ -107,7 +108,7 @@ The extension's HUD style has these built in. In the desktop app they need a plu
 - **Discord looks unstyled after an update.** Discord renames its CSS classes now and then. Check for a newer version here, then [open an issue](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/issues).
 - **The layout is broken or mixed.** Use one theme at a time. Don't run the extension together with a Vencord theme in the browser.
 - **The font is different.** The extension uses fonts installed on your computer: Cascadia Mono, DM Mono, Consolas, or another monospace font. Cascadia Mono comes with Windows 11.
-- **Animations don't move.** Both versions turn them off if your system is set to reduce motion. They keep moving while you use another window, and stop when Discord is minimized or its tab is hidden.
+- **Animations don't move.** Both versions turn them off if your system is set to reduce motion. They also stop when Discord is minimized or its tab is hidden, and while you use another window if you turned on **Pause when not focused** (extension) or `--shadow-hub-pause-unfocused` (app theme).
 
 ## Privacy
 
