@@ -38,7 +38,7 @@ These previews show a sample page with invented users, styled by Discord's publi
 
 ### Install
 
-1. Download `Discord-system24-extension-1.1.0.zip` from the [latest release](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest) and extract it.
+1. Download `Discord-system24-extension-1.2.0.zip` from the [latest release](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest) and extract it.
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted `extension` folder.
 4. Refresh your Discord tab.
@@ -88,18 +88,27 @@ Open the theme file in a text editor. The options are at the top, each with a co
 | `--shadow-hub` | `on`, `off` | The look in the previews. `off` gives plain system24 with the colors and font set in the file. |
 | `--shadow-hub-accent` | `cyan`, `red`, `green`, `purple`, `amber` | Accent color |
 | `--shadow-hub-animations` | `on`, `off` | Moving light beams and blinking cursor block |
-| `--shadow-hub-cursor` | `on`, `off` | Accent-colored mouse cursor |
+| `--shadow-hub-pause-unfocused` | `on`, `off` | Pause the light beams while you use another window. Off by default |
+| `--shadow-hub-cursor` | `on`, `off` | Accent-colored mouse cursor, with a square around it while you press |
 | `--shadow-hub-panel-opacity` | `0%` to `100%` | How solid the panels are. `100%` hides the grid |
 | `--horizontal-servers` | `on`, `off` | Server list along the top or on the left |
 | `--server-icon-size` | such as `48px` | Size of the server icons in the top bar |
 | `--transparent-calls` | `on`, `off` | Removes the black background behind calls |
+
+### Mouse tail and click ripple (optional plugin)
+
+The extension's HUD style has these built in. In the desktop app they need a plugin, because a theme is only CSS and can't follow the mouse. The plugin uses your theme's accent color and turns itself off if your system is set to reduce motion.
+
+**BetterDiscord:** download [`ShadowHubCursor.plugin.js`](plugins/ShadowHubCursor.plugin.js), move it into your plugins folder (**Settings → Plugins**, folder icon), and turn it on.
+
+**Vencord, Equicord, or Vesktop:** custom plugins only work if you [build the client mod from source](https://docs.vencord.dev/installing/custom-plugins/). Copy the [`plugins/shadowHubCursor`](plugins/shadowHubCursor) folder into `src/userplugins`, build, restart Discord, and turn on **ShadowHubCursor** in the Plugins settings.
 
 ## If something looks wrong
 
 - **Discord looks unstyled after an update.** Discord renames its CSS classes now and then. Check for a newer version here, then [open an issue](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/issues).
 - **The layout is broken or mixed.** Use one theme at a time. Don't run the extension together with a Vencord theme in the browser.
 - **The font is different.** The extension uses fonts installed on your computer: Cascadia Mono, DM Mono, Consolas, or another monospace font. Cascadia Mono comes with Windows 11.
-- **Animations don't move.** Both versions pause them while Discord isn't focused, and turn them off if your system is set to reduce motion.
+- **Animations don't move.** Both versions turn them off if your system is set to reduce motion. They also stop when Discord is minimized or its tab is hidden, and while you use another window if you turned on **Pause when not focused** (extension) or `--shadow-hub-pause-unfocused` (app theme).
 
 ## Privacy
 
@@ -109,7 +118,9 @@ Open the theme file in a text editor. The options are at the top, each with a co
 
 ## What has been tested
 
-Version 1.1.0 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents, top and left server lists, scrolling 60 servers, and notice banners. The 1.1.0 files have not been checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
+Version 1.2.0 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents, top and left server lists, scrolling 60 servers, and notice banners. The 1.2.0 files have not been checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
+
+The cursor plugin was checked on the same page, and it builds with Vencord `6955774`. It has not been run inside Discord.
 
 Run the repository checks with `node scripts/verify.mjs`.
 
@@ -117,8 +128,9 @@ Run the repository checks with `node scripts/verify.mjs`.
 
 - [`extension/`](extension/): the browser extension
 - [`theme/`](theme/): the desktop app theme
+- [`plugins/`](plugins/): the optional mouse tail and click ripple for the desktop app
 - [`docs/`](docs/): preview images and the [preview site](https://shadowgrey000.github.io/Discord-system24-And-Vertical-Servers-Theme-For-Browser/)
-- [`scripts/verify.mjs`](scripts/verify.mjs): checks for both versions
+- [`scripts/verify.mjs`](scripts/verify.mjs): checks for the extension, theme, and plugins
 
 ## License
 

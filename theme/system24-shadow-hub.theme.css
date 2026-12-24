@@ -2,7 +2,7 @@
  * @name system24 // shadow hub
  * @description system24 with a top server bar and the shadowgrey000.vercel.app look: near-black panels, accent brackets, and light beams on a grid.
  * @author ShadowGrey000 (based on system24 by refact0r)
- * @version 1.1.0
+ * @version 1.2.0
  * @website https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser
  * @source https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/blob/main/theme/system24-shadow-hub.theme.css
 */
@@ -18,7 +18,8 @@
     --shadow-hub: on; /* off: normal system24 look, on: shadow hub look. WHILE ON, IT OVERRIDES THE FONT, BORDER THICKNESS AND COLOR OPTIONS BELOW */
     --shadow-hub-accent: cyan; /* cyan, red, green, purple, amber (same swatches as the site) */
     --shadow-hub-animations: on; /* off: static background and cursor block, on: moving light beams and blinking cursor block */
-    --shadow-hub-cursor: on; /* off: normal mouse cursor, on: the site's arrow cursor in the accent color */
+    --shadow-hub-pause-unfocused: off; /* off: the light beams keep moving while you use another window, on: they pause until you come back to discord */
+    --shadow-hub-cursor: on; /* off: normal mouse cursor, on: the site's arrow cursor in the accent color, with a square around it while you press. the mouse tail needs the ShadowHubCursor plugin */
     --shadow-hub-panel-opacity: 84%; /* how solid panels are. lower shows more of the grid behind them, 100% hides it */
 }
 
@@ -355,6 +356,12 @@ body {
     initial-value: on;
 }
 
+@property --shadow-hub-pause-unfocused {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: off;
+}
+
 @property --shadow-hub-cursor {
     syntax: 'off | on';
     inherits: false;
@@ -365,6 +372,7 @@ body {
 @container root style(--shadow-hub: on) and style(--shadow-hub-accent: cyan) {
     body {
         --hub-accent: #79c7d6;
+        --hub-cursor-press: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect x='1.5' y='1.5' width='15' height='15' fill='%2379c7d6' fill-opacity='.2' stroke='%2379c7d6' stroke-width='1.4'/%3E%3Cg transform='translate(7.14 7.14) scale(.9286)'%3E%3Cpath d='M2 2v22l6.5-5.8L13 26l3.4-1.8-4.5-7.7H21z' fill='%230c0c0c' stroke='%2379c7d6' stroke-width='1.8'/%3E%3Cpath d='M4.5 6.2v12.2l3.9-3.6h6.8z' fill='%2379c7d6' opacity='.6'/%3E%3C/g%3E%3C/svg%3E");
         --hub-accent-rgb: 121 199 214;
         --hub-accent-bg: #203338;
         --hub-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 28 28'%3E%3Cpath d='M2 2v22l6.5-5.8L13 26l3.4-1.8-4.5-7.7H21z' fill='%230c0c0c' stroke='%2379c7d6' stroke-width='1.8'/%3E%3Cpath d='M4.5 6.2v12.2l3.9-3.6h6.8z' fill='%2379c7d6' opacity='.26'/%3E%3C/svg%3E");
@@ -373,6 +381,7 @@ body {
 @container root style(--shadow-hub: on) and style(--shadow-hub-accent: red) {
     body {
         --hub-accent: #ff4545;
+        --hub-cursor-press: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect x='1.5' y='1.5' width='15' height='15' fill='%23ff4545' fill-opacity='.2' stroke='%23ff4545' stroke-width='1.4'/%3E%3Cg transform='translate(7.14 7.14) scale(.9286)'%3E%3Cpath d='M2 2v22l6.5-5.8L13 26l3.4-1.8-4.5-7.7H21z' fill='%230c0c0c' stroke='%23ff4545' stroke-width='1.8'/%3E%3Cpath d='M4.5 6.2v12.2l3.9-3.6h6.8z' fill='%23ff4545' opacity='.6'/%3E%3C/g%3E%3C/svg%3E");
         --hub-accent-rgb: 255 69 69;
         --hub-accent-bg: #351c1c;
         --hub-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 28 28'%3E%3Cpath d='M2 2v22l6.5-5.8L13 26l3.4-1.8-4.5-7.7H21z' fill='%230c0c0c' stroke='%23ff4545' stroke-width='1.8'/%3E%3Cpath d='M4.5 6.2v12.2l3.9-3.6h6.8z' fill='%23ff4545' opacity='.26'/%3E%3C/svg%3E");
@@ -381,6 +390,7 @@ body {
 @container root style(--shadow-hub: on) and style(--shadow-hub-accent: green) {
     body {
         --hub-accent: #50c878;
+        --hub-cursor-press: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect x='1.5' y='1.5' width='15' height='15' fill='%2350c878' fill-opacity='.2' stroke='%2350c878' stroke-width='1.4'/%3E%3Cg transform='translate(7.14 7.14) scale(.9286)'%3E%3Cpath d='M2 2v22l6.5-5.8L13 26l3.4-1.8-4.5-7.7H21z' fill='%230c0c0c' stroke='%2350c878' stroke-width='1.8'/%3E%3Cpath d='M4.5 6.2v12.2l3.9-3.6h6.8z' fill='%2350c878' opacity='.6'/%3E%3C/g%3E%3C/svg%3E");
         --hub-accent-rgb: 80 200 120;
         --hub-accent-bg: #183123;
         --hub-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 28 28'%3E%3Cpath d='M2 2v22l6.5-5.8L13 26l3.4-1.8-4.5-7.7H21z' fill='%230c0c0c' stroke='%2350c878' stroke-width='1.8'/%3E%3Cpath d='M4.5 6.2v12.2l3.9-3.6h6.8z' fill='%2350c878' opacity='.26'/%3E%3C/svg%3E");
@@ -389,6 +399,7 @@ body {
 @container root style(--shadow-hub: on) and style(--shadow-hub-accent: purple) {
     body {
         --hub-accent: #b388ff;
+        --hub-cursor-press: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect x='1.5' y='1.5' width='15' height='15' fill='%23b388ff' fill-opacity='.2' stroke='%23b388ff' stroke-width='1.4'/%3E%3Cg transform='translate(7.14 7.14) scale(.9286)'%3E%3Cpath d='M2 2v22l6.5-5.8L13 26l3.4-1.8-4.5-7.7H21z' fill='%230c0c0c' stroke='%23b388ff' stroke-width='1.8'/%3E%3Cpath d='M4.5 6.2v12.2l3.9-3.6h6.8z' fill='%23b388ff' opacity='.6'/%3E%3C/g%3E%3C/svg%3E");
         --hub-accent-rgb: 179 136 255;
         --hub-accent-bg: #281f38;
         --hub-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 28 28'%3E%3Cpath d='M2 2v22l6.5-5.8L13 26l3.4-1.8-4.5-7.7H21z' fill='%230c0c0c' stroke='%23b388ff' stroke-width='1.8'/%3E%3Cpath d='M4.5 6.2v12.2l3.9-3.6h6.8z' fill='%23b388ff' opacity='.26'/%3E%3C/svg%3E");
@@ -397,6 +408,7 @@ body {
 @container root style(--shadow-hub: on) and style(--shadow-hub-accent: amber) {
     body {
         --hub-accent: #ffab40;
+        --hub-cursor-press: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect x='1.5' y='1.5' width='15' height='15' fill='%23ffab40' fill-opacity='.2' stroke='%23ffab40' stroke-width='1.4'/%3E%3Cg transform='translate(7.14 7.14) scale(.9286)'%3E%3Cpath d='M2 2v22l6.5-5.8L13 26l3.4-1.8-4.5-7.7H21z' fill='%230c0c0c' stroke='%23ffab40' stroke-width='1.8'/%3E%3Cpath d='M4.5 6.2v12.2l3.9-3.6h6.8z' fill='%23ffab40' opacity='.6'/%3E%3C/g%3E%3C/svg%3E");
         --hub-accent-rgb: 255 171 64;
         --hub-accent-bg: #362614;
         --hub-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 28 28'%3E%3Cpath d='M2 2v22l6.5-5.8L13 26l3.4-1.8-4.5-7.7H21z' fill='%230c0c0c' stroke='%23ffab40' stroke-width='1.8'/%3E%3Cpath d='M4.5 6.2v12.2l3.9-3.6h6.8z' fill='%23ffab40' opacity='.26'/%3E%3C/svg%3E");
@@ -651,18 +663,19 @@ body {
         animation: hub-blink 1s steps(1) infinite;
     }
 
-    /* pause while discord isn't the focused window */
-    html:not(.app-focused) #app-mount .bg_Fd0FEH::before,
-    html:not(.app-focused) #app-mount .bg_Fd0FEH::after {
-        animation-play-state: paused;
-    }
-
     @media (prefers-reduced-motion: reduce) {
         #app-mount .bg_Fd0FEH::before,
         #app-mount .bg_Fd0FEH::after,
         #app-mount .titleWrapper_ybUK7Z > .title_ybUK7Z::after {
             animation: none !important;
         }
+    }
+}
+
+@container root style(--shadow-hub: on) and style(--shadow-hub-pause-unfocused: on) {
+    html:not(.app-focused) #app-mount .bg_Fd0FEH::before,
+    html:not(.app-focused) #app-mount .bg_Fd0FEH::after {
+        animation-play-state: paused;
     }
 }
 
@@ -703,6 +716,27 @@ body {
             [class*='interactive_']
         ):not([aria-disabled='true'], :disabled) {
         cursor: var(--hub-cursor) 2 2, pointer;
+    }
+    /* pressed: the arrow lights up inside an accent square while a mouse button is down */
+    body:active {
+        cursor: var(--hub-cursor-press) 9 9, default;
+    }
+    #app-mount
+        :is(
+            a,
+            button,
+            [role='button'],
+            [role='tab'],
+            [role='treeitem'],
+            [role='listitem'],
+            [role='menuitem'],
+            [role='option'],
+            [role='switch'],
+            [role='radio'],
+            [class*='clickable'],
+            [class*='interactive_']
+        ):not([aria-disabled='true'], :disabled):active {
+        cursor: var(--hub-cursor-press) 9 9, pointer;
     }
     /* these would inherit the arrow from body */
     #app-mount :is([role='textbox'], [class*='messageContent_']) {
