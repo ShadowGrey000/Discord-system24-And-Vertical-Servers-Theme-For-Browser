@@ -118,10 +118,16 @@ html[data-d24][data-d24-style='hud'] #app-mount :is(
   .guilds_pog62O, .sidebarList_pog62O, .panels_pog62O,
   .subtitleContainer_z_gUBg, .messagesWrapper_8AE1Qq, .channelTextArea_z_gUBg,
   .container_86es0b, .membersWrap_86es0b,
-  .container_zrUwGA > .container_ybUK7Z, .peopleColumn_zrUwGA, .nowPlayingColumn_zrUwGA
+  .container_zrUwGA > .container_ybUK7Z, .peopleColumn_zrUwGA, .nowPlayingColumn_zrUwGA,
+  .callContainer_hbKzX7
 ) {
   background-color: var(--d24-panel);
   box-shadow: 0 0 42px color-mix(in srgb, var(--d24-accent), transparent 92%);
+}
+/* The title bar inside a call sits on the call panel, so it doesn't need its own. */
+html[data-d24][data-d24-style='hud'] #app-mount .topControls_rTsZa_ .subtitleContainer_z_gUBg {
+  background-color: transparent;
+  box-shadow: none;
 }
 
 /* Selected rows and tabs use the site's outlined accent chip. */

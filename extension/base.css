@@ -327,6 +327,22 @@ html[data-d24] .wrapper_hbKzX7.fullScreen_hbKzX7 {
 html[data-d24] .popout_9Aa-7R .content_9Aa-7R:has(> div > .wrapper_hbKzX7.fullScreen_hbKzX7) {
     margin-left: 0;
 }
+/* Calls use the panel background instead of Discord's black */
+html[data-d24] .wrapper_hbKzX7.minimum_hbKzX7 .callContainer_hbKzX7 /* dm calls */ {
+    background-color: var(--background-base-lower);
+}
+html[data-d24] .callContainer_hbKzX7 .root_rTsZa_ {
+    background: none;
+}
+/* Black fades at the top and bottom. Kept in fullscreen, where the controls sit on top of the video */
+html[data-d24] .wrapper_hbKzX7:not(.fullScreen_hbKzX7) .gradientContainer_rTsZa_ {
+    display: none;
+}
+/* Blue glow in voice channels you haven't joined. It's an svg when animation is off */
+html[data-d24] .pulseGradient_BUFBam,
+html[data-d24] .container_mBjXoo > svg {
+    display: none;
+}
 /* padding between dm vc and chat*/
 html[data-d24] .wrapper_hbKzX7 ~ .content_z_gUBg {
     padding-top: var(--gap);
