@@ -44,7 +44,7 @@ The demo and these previews show a sample page with invented people, servers, an
 
 ### Install
 
-1. Download `Discord-system24-extension-1.3.0.zip` from the [latest release](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest) and extract it.
+1. Download `Discord-system24-extension-1.3.1.zip` from the [latest release](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest) and extract it.
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted `extension` folder.
 4. Refresh your Discord tab.
@@ -103,7 +103,7 @@ With Vencord, Equicord, or Vesktop you can change these [from inside Discord](#s
 | `--shadow-hub-panel-opacity` | `0%` to `100%` | How solid the panels are. `100%` hides the grid |
 | `--horizontal-servers` | `on`, `off` | Server list along the top or on the left |
 | `--server-icon-size` | such as `48px` | Size of the server icons in the top bar |
-| `--transparent-calls` | `on`, `off` | Removes the black background behind calls |
+| `--transparent-calls` | `on`, `off` | Removes Discord's black, grey, and blue backgrounds behind calls |
 
 ### Settings page, mouse tail and click ripple (optional plugin)
 
@@ -137,7 +137,7 @@ In Vencord, Equicord, and Vesktop the plugin also adds a settings page, so you c
 
 ## What has been tested
 
-Version 1.3.0 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents and custom colors, every light setting, top and left server lists, scrolling 60 servers, and notice banners. They have not been fully checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
+Version 1.3.0 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents and custom colors, every light setting, top and left server lists, scrolling 60 servers, and notice banners. Version 1.3.1 changes only call backgrounds, which were checked the same way with a mocked-up call layout and Discord's public CSS from 2026-12-26. They have not been fully checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
 
 The plugin's tail, ripple and settings were checked on the same page, and it builds with Vencord `39263b0`. The tail, ripple, press effect and settings page have also been confirmed working in the Discord app with Vencord. The BetterDiscord file has not been run in BetterDiscord.
 

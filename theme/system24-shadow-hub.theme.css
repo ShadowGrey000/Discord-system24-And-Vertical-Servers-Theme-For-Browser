@@ -2,7 +2,7 @@
  * @name system24 // shadow hub
  * @description system24 with a top server bar and the shadowgrey000.vercel.app look: near-black panels, accent brackets, and light beams on a grid.
  * @author ShadowGrey000 (based on system24 by refact0r)
- * @version 1.3.0
+ * @version 1.3.1
  * @website https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser
  * @source https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/blob/main/theme/system24-shadow-hub.theme.css
 */
@@ -320,6 +320,15 @@ body {
 @container body style(--transparent-calls: on) {
     #app-mount .wrapper_hbKzX7 .callContainer_hbKzX7 {
         background-color: transparent;
+    }
+    /* grey behind calls in dms */
+    #app-mount .wrapper_hbKzX7.minimum_hbKzX7 {
+        background: none;
+    }
+    /* blue glow in voice channels you haven't joined. it's an svg when hardware acceleration is off */
+    #app-mount .pulseGradient_BUFBam,
+    #app-mount .container_mBjXoo > svg {
+        display: none;
     }
     #app-mount .callContainer_hbKzX7 .root_rTsZa_ {
         background: none;
