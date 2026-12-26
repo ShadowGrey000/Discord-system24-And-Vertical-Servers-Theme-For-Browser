@@ -153,4 +153,6 @@ Run the repository checks with `node scripts/verify.mjs`.
 
 ## License
 
-[Personal use terms](LICENSE). Based on system24 and midnight by refact0r, and HorizontalServerList by DiscordStyles. See [THIRD_PARTY.md](THIRD_PARTY.md) and [`licenses/`](licenses/). Not affiliated with Discord or the original theme authors.
+Copyright © 2026 ShadowGrey000. All Rights Reserved. Free for personal, non-commercial use. See [LICENSE](LICENSE) for details.
+
+Based on system24 and midnight by refact0r, and HorizontalServerList by DiscordStyles. See [THIRD_PARTY.md](THIRD_PARTY.md) and [`licenses/`](licenses/). Not affiliated with Discord or the original theme authors.
