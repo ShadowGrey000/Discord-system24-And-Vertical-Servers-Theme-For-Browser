@@ -137,7 +137,7 @@ In Vencord, Equicord, and Vesktop the plugin also adds a settings page, so you c
 
 ## What has been tested
 
-Version 1.3.0 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents and custom colors, every light setting, top and left server lists, scrolling 60 servers, and notice banners. Version 1.3.3 changes only call backgrounds, which were checked the same way with a mocked-up call layout and Discord's public CSS from 2026-12-26. They have not been fully checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
+Version 1.3.0 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents and custom colors, every light setting, top and left server lists, scrolling 60 servers, and notice banners. Version 1.3.1 changed only call backgrounds, which were checked the same way with a mocked-up call layout and Discord's public CSS from 2026-12-26. Version 1.3.3 updates licensing and version labels. The automated extension checks passed. The themes have not been fully checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
 
 The plugin's tail, ripple and settings were checked on the same page, and it builds with Vencord `39263b0`. The tail, ripple, press effect and settings page have also been confirmed working in the Discord app with Vencord. The BetterDiscord file has not been run in BetterDiscord.
 
