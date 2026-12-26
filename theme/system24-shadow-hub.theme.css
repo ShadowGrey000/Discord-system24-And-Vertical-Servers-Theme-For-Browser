@@ -2,13 +2,14 @@
  * @name system24 // shadow hub
  * @description system24 with a top server bar and the shadowgrey000.vercel.app look: near-black panels, accent brackets, and light beams on a grid.
  * @author ShadowGrey000 (based on system24 by refact0r)
- * @version 1.2.0
+ * @version 1.2.1
  * @website https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser
  * @source https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/blob/main/theme/system24-shadow-hub.theme.css
 */
 
 /* For the Discord desktop app with Vencord, Equicord, Vesktop, or BetterDiscord.
-   See LICENSE for personal use terms and THIRD_PARTY.md for credits. */
+   ShadowGrey000 original work: All Rights Reserved. Free for personal, non-commercial use.
+   See LICENSE and THIRD_PARTY.md in the repository above. */
 
 /* import theme modules */
 @import url('https://refact0r.github.io/system24/build/system24.css');
