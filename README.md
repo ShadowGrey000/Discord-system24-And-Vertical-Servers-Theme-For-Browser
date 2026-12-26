@@ -40,7 +40,7 @@ These previews show a sample page with invented users, styled by Discord's publi
 
 ### Install
 
-1. Download `Discord-system24-extension-1.3.0.zip` from the [latest release](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest) and extract it.
+1. Download `Discord-system24-extension-1.3.2.zip` from the [latest release](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest) and extract it.
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted `extension` folder.
 4. Refresh your Discord tab.
@@ -133,7 +133,7 @@ In Vencord, Equicord, and Vesktop the plugin also adds a settings page, so you c
 
 ## What has been tested
 
-Version 1.3.0 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents and custom colors, every light setting, top and left server lists, scrolling 60 servers, and notice banners. They have not been fully checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
+Version 1.3.2 of both was checked in Edge on a sample page using Discord's public CSS from 2026-12-24: chat and Friends views, all five accents and custom colors, every light setting, top and left server lists, scrolling 60 servers, and notice banners. They have not been fully checked in a signed-in account, in BetterDiscord, or with expanded server folders, live calls, and narrow windows.
 
 The plugin's tail, ripple and settings were checked on the same page, and it builds with Vencord `39263b0`. The tail, ripple and press effect have also been confirmed in the Discord app with Vencord. The settings page has not been checked there yet, and the BetterDiscord file has not been run in BetterDiscord.
 
