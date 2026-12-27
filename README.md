@@ -44,6 +44,26 @@ The demo and these previews show a sample page with invented people, servers, an
 
 ### Install
 
+#### One-command installation
+
+This downloads v1.3.3-r1, checks its SHA-256 hash and extracts it into `Discord-system24-v1.3.3-r1` in your home folder. It stops if that folder already exists.
+
+**Windows PowerShell**
+
+```powershell
+& { $ErrorActionPreference="Stop"; $d="$HOME/Discord-system24-v1.3.3-r1"; $z=[IO.Path]::GetTempFileName(); try { curl.exe -fLsS "https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/download/v1.3.3-r1/Discord-system24-extension-1.3.3.zip" -o $z; if ($LASTEXITCODE -or (Get-FileHash -LiteralPath $z).Hash -ne "dfc50a3a1fbc89cf78d1dcd7f44a1c752091a036bb733e980b5fc1ebddee2f11") { throw "Download or checksum failed" }; New-Item -ItemType Directory -Path $d | Out-Null; tar.exe -xf $z -C $d; if ($LASTEXITCODE) { throw "Extraction failed" }; Invoke-Item -LiteralPath "$d/extension" } finally { Remove-Item -LiteralPath $z } }
+```
+
+**macOS or Linux**
+
+```sh
+(set -e; d="$HOME/Discord-system24-v1.3.3-r1"; z=$(mktemp); trap 'rm -f "$z"' EXIT; curl -fsSL "https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/download/v1.3.3-r1/Discord-system24-extension-1.3.3.zip" -o "$z"; (if command -v sha256sum >/dev/null; then sha256sum "$z"; else shasum -a 256 "$z"; fi) | grep -qi "^dfc50a3a1fbc89cf78d1dcd7f44a1c752091a036bb733e980b5fc1ebddee2f11 " || { echo "Checksum failed" >&2; exit 1; }; mkdir "$d"; if command -v unzip >/dev/null; then unzip -q "$z" -d "$d"; else python3 -m zipfile -e "$z" "$d"; fi; echo "$d/extension")
+```
+
+Continue with step 2 below. Keep the extension folder in place after loading it.
+
+#### Manual download and browser setup
+
 1. Download `Discord-system24-extension-1.3.3.zip` from the [latest release](https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/latest) and extract it.
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted `extension` folder.
