@@ -46,9 +46,12 @@ main() {
     asset=Discord-system24-extension-$version.zip
     curl -fsSL "$releases/download/$tag/$asset" -o "$work/release.zip"
     step 'Download' "$asset, $(($(wc -c <"$work/release.zip") / 1024)) KB"
-    # GitHub keeps a hash of every file it serves, listed after the name of the file.
-    expected=$(curl -fsSL "https://api.github.com/repos/$repo/releases/tags/$tag" | tr ',' '\n' |
+    # GitHub keeps a hash of every file it serves. The release page has no hourly limit, unlike the API.
+    expected=$(curl -fsSL "$releases/expanded_assets/$tag" |
+        sed -n "/\/$asset\"/,/sha256:/s/.*sha256:\([0-9a-f]\{64\}\).*/\1/p" | head -n 1)
+    [ "$expected" ] || expected=$(curl -fsSL "https://api.github.com/repos/$repo/releases/tags/$tag" | tr ',' '\n' |
         sed -n "/\"name\": *\"$asset\"/,/\"digest\"/s/.*\"sha256:\([0-9a-f]*\)\".*/\1/p" | head -n 1)
+    [ "$expected" ] || fail 'GitHub did not give the checksum of the download, so nothing was installed. Try again later.'
     [ "$expected" ] && [ "$(sha256_of "$work/release.zip")" = "$expected" ] || fail 'The download does not match its checksum. Run this again.'
     step 'Checksum' 'verified'
     mkdir "$work/files"

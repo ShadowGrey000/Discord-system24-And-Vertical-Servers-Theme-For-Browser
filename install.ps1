@@ -226,8 +226,12 @@ param([string[]]$Install, [switch]$Yes, [switch]$Uninstall)
             Invoke-WebRequest -UseBasicParsing -Uri "$releases/download/$tag/$name.sha256" -OutFile (Join-Path $work 'expected.txt')
             return ([IO.File]::ReadAllText((Join-Path $work 'expected.txt')) -split '\s')[0]
         }
-        # GitHub keeps a hash of every file it serves.
-        $data = Invoke-RestMethod -UseBasicParsing "https://api.github.com/repos/$repo/releases/tags/$tag"
+        # GitHub keeps a hash of every file it serves. The release page has no hourly limit, unlike the API.
+        try {
+            $page = (Invoke-WebRequest -UseBasicParsing "$releases/expanded_assets/$tag").Content
+            if ($page -match "(?s)/$([regex]::Escape($name))`"(?:(?!/releases/download/).)*?sha256:([0-9a-f]{64})") { return $Matches[1] }
+        } catch { }
+        try { $data = Invoke-RestMethod -UseBasicParsing "https://api.github.com/repos/$repo/releases/tags/$tag" } catch { return }
         ("$(($data.assets | Where-Object { $_.name -eq $name }).digest)" -replace '^sha256:')
     }
     function Save-Release($name, $file) {
@@ -259,7 +263,9 @@ param([string[]]$Install, [switch]$Yes, [switch]$Uninstall)
             } finally { $out.Dispose() }
         } finally { $response.Dispose() }
         Write-Step 'Download' $size
-        if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne (Get-Expected $name)) { throw 'The download does not match its checksum. Run this again.' }
+        $expected = Get-Expected $name
+        if (!$expected) { throw 'GitHub did not give the checksum of the download, so nothing was installed. Try again later.' }
+        if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expected) { throw 'The download does not match its checksum. Run this again.' }
         Write-Step 'Checksum' 'verified'
     }
     # Expand-Archive draws a progress banner over the logo in Windows PowerShell.
