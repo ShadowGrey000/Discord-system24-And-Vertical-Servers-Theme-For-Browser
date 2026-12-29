@@ -44,23 +44,23 @@ The demo and these previews show a sample page with invented people, servers, an
 
 ### Install
 
-#### One-command installation
+#### One command
 
-This downloads v1.3.3-r1, checks its SHA-256 hash and extracts it into `Discord-system24-v1.3.3-r1` in your home folder. It stops if that folder already exists.
-
-**Windows PowerShell**
+Windows, in PowerShell:
 
 ```powershell
-& { $ErrorActionPreference="Stop"; $d="$HOME/Discord-system24-v1.3.3-r1"; $z=[IO.Path]::GetTempFileName(); try { curl.exe -fLsS "https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/download/v1.3.3-r1/Discord-system24-extension-1.3.3.zip" -o $z; if ($LASTEXITCODE -or (Get-FileHash -LiteralPath $z).Hash -ne "dfc50a3a1fbc89cf78d1dcd7f44a1c752091a036bb733e980b5fc1ebddee2f11") { throw "Download or checksum failed" }; New-Item -ItemType Directory -Path $d | Out-Null; tar.exe -xf $z -C $d; if ($LASTEXITCODE) { throw "Extraction failed" }; Invoke-Item -LiteralPath "$d/extension" } finally { Remove-Item -LiteralPath $z } }
+irm https://raw.githubusercontent.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/main/install.ps1 | iex
 ```
 
-**macOS or Linux**
+It asks if you want the browser extension, the [desktop app theme](#desktop-app-theme) or both. Move with the arrow keys, select with Space and install with Enter.
+
+macOS and Linux, in a terminal, for the browser extension:
 
 ```sh
-(set -e; d="$HOME/Discord-system24-v1.3.3-r1"; z=$(mktemp); trap 'rm -f "$z"' EXIT; curl -fsSL "https://github.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/releases/download/v1.3.3-r1/Discord-system24-extension-1.3.3.zip" -o "$z"; (if command -v sha256sum >/dev/null; then sha256sum "$z"; else shasum -a 256 "$z"; fi) | grep -qi "^dfc50a3a1fbc89cf78d1dcd7f44a1c752091a036bb733e980b5fc1ebddee2f11 " || { echo "Checksum failed" >&2; exit 1; }; mkdir "$d"; if command -v unzip >/dev/null; then unzip -q "$z" -d "$d"; else python3 -m zipfile -e "$z" "$d"; fi; echo "$d/extension")
+curl -fsSL https://raw.githubusercontent.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/main/install.sh | sh
 ```
 
-Continue with step 2 below. Keep the extension folder in place after loading it.
+The extension goes into a `Discord-system24` folder in your home folder. The command then shows the steps your browser needs you to do by hand, which are steps 2 to 4 below. Run it again to update. Your settings are kept.
 
 #### Manual download and browser setup
 
@@ -70,6 +70,20 @@ Continue with step 2 below. Keep the extension folder in place after loading it.
 4. Refresh your Discord tab.
 
 **To update:** replace the files in that folder with the new ones, click the reload icon on the extension's card, and refresh Discord. Your settings are kept.
+
+**Uninstall** on Windows:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/main/install.ps1))) -Uninstall
+```
+
+On macOS and Linux:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ShadowGrey000/Discord-system24-And-Vertical-Servers-Theme-For-Browser/main/install.sh | sh -s -- --uninstall
+```
+
+Then click **Remove** on its card in `chrome://extensions`.
 
 ### Settings
 
@@ -86,6 +100,8 @@ Scroll over the top bar with a mouse wheel or trackpad to reach more servers. Th
 ## Desktop app theme
 
 The Discord desktop app can't load themes by itself. You need one of these client mods first: [Vencord](https://vencord.dev/), [Equicord](https://equicord.org/), [Vesktop](https://vesktop.dev/), or [BetterDiscord](https://betterdiscord.app/). They are unofficial, and Discord's terms don't allow modified clients, so use them at your own risk.
+
+On Windows, the [install command](#one-command) can add the theme file for you. If you changed options in an earlier file, it keeps that file next to the new one as `.bak`.
 
 ### Vencord, Equicord, or Vesktop
 
